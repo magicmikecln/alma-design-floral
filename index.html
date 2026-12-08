@@ -684,7 +684,7 @@ const HERO=[
  ['h052','Sala de jantar de casamento com lustres e um arranjo floral suspenso sobre a lareira','Wedding dining room with chandeliers and a floral garland above the fireplace','Um jantar à lareira','Dinner by the fireplace','50% 40%','jantar-a-lareira'],
  ['004','Noiva com coroa de flores e ramo em tons de rosa e pêssego','Bride with a floral crown and a blush and peach bouquet','Ramos de noiva','Bridal bouquets','50% 30%','ramos-de-noiva'],
  ['035','Noivos entre ciprestes, ladeados por arranjos florais','Couple between cypress trees, framed by floral arrangements','Pampas e ciprestes','Pampas and cypress','50% 45%','pampas-e-ciprestes'],
- ['050','Mesa comprida com flores e velas','Long table with flowers and candles','Mesas e jantares','Tables and dinners','50% 50%','jantar-a-lareira']];
+ ['000','Saída dos noivos entre pétalas, ladeados por arranjos de pampas','Newlyweds leaving among petals, framed by pampas arrangements','Cerimónias ao ar livre','Outdoor ceremonies','50% 35%','pampas-e-ciprestes']];
 const PM=Object.fromEntries(P.map(p=>[p[0],p]));
 const alt=id=>PM[id]?(lang==='en'?PM[id][3]:PM[id][2]):'';
 const img=(id,o={})=>{const m=IMG[id];if(!m)return'';return `<img src="${m.s}" width="${m.w}" height="${m.h}" alt="${o.alt===''?'':esc(o.alt||alt(id))}" ${o.eager?'':'loading="lazy" decoding="async"'} style="${o.pos?'object-position:'+o.pos:''}">`};
@@ -699,10 +699,10 @@ const PJ=[
  {id:'jantar-a-lareira',pt:'Um jantar à lareira',en:'Dinner by the fireplace',cover:'050',k:'mesas',imgs:['050','052','067'],
   dpt:'Mesas compridas dispostas em U, centros de mesa baixos com velas e uma lareira vestida de flores, num salão claro.',
   den:'Long tables set in a U, low centrepieces with candles and a fireplace dressed in flowers, in a bright hall.'},
- {id:'mesas-em-branco',pt:'Mesas em branco',en:'Tables in white',cover:'056',k:'mesas',imgs:['056','057','065','066','063','064'],
+ {id:'mesas-em-branco',pt:'Mesas em branco',en:'Tables in white',cover:'064',k:'mesas',imgs:['056','057','065','066','063','064'],
   dpt:'Composições para mesas claras: ramos de oliveira, hortênsias brancas, rosas e pequenos arranjos que deixam espaço à conversa.',
   den:'Arrangements for pale tables: olive branches, white hydrangeas, roses and small pieces that leave room for conversation.'},
- {id:'ramos-de-noiva',pt:'Ramos de noiva',en:'Bridal bouquets',cover:'001',k:'ramos',imgs:['001','004','006','009','014','003','005','012','015','011','008','013','010','007'],
+ {id:'ramos-de-noiva',pt:'Ramos de noiva',en:'Bridal bouquets',cover:'004',k:'ramos',imgs:['001','004','006','009','014','003','005','012','015','011','008','013','010','007'],
   dpt:'Cada ramo é feito à medida de quem o leva: do branco sereno às flores secas, dos tons pêssego ao lilás.',
   den:'Each bouquet is made for the person carrying it: from quiet whites to dried flowers, from peach tones to lilac.'},
  {id:'pormenores',pt:'Lapelas, coroas e pulseiras',en:'Boutonnieres, crowns and corsages',cover:'021',k:'acessorios',imgs:['021','017','020','025','023','024','026','027','018','028','022','032'],
@@ -754,7 +754,7 @@ R.inicio={pt:'Início',en:'Home',title:['Alma Design Floral | Florista em Torres
     <a class="tl" href="${href('atelier')}">${t('Conhecer o atelier','Meet the atelier')} ${IC.arr}</a>
   </div>
   ${ph('001','i1 rv',{pos:'50% 40%'})}
-  ${ph('020','i2 rv')}
+  ${ph('009','i2 rv')}
 </div></section>
 
 <section class="band ivory" aria-labelledby="jh"><div class="wrap">
@@ -776,7 +776,7 @@ R.inicio={pt:'Início',en:'Home',title:['Alma Design Floral | Florista em Torres
   <div class="sh"><div><span class="lbl">Nº 03 · ${t('Portefólio','Portfolio')}</span><h2 id="swh">${t('Momentos em flor.','Moments in bloom.')}</h2></div>
     <div class="r"><p>${t('Descubra alguns dos casamentos e arranjos que tivemos o prazer de criar.','A few of the weddings and arrangements we have had the pleasure of creating.')}</p><a class="tl" href="${href('portefolio')}">${t('Ver portefólio','View portfolio')} ${IC.arr}</a></div></div>
   <div class="sw">
-    ${[['w1','040','pampas-e-ciprestes'],['w2','004','ramos-de-noiva'],['w3','021','pormenores'],['w4','050','jantar-a-lareira'],['w5','056','mesas-em-branco']].map(([c,id,pid])=>{const p=PJ.find(x=>x.id===pid);return `<a class="${c} rv" href="${href('p-'+pid)}"><figure>${ph(id)}<figcaption><span>${esc(t(p.pt,p.en))}</span><span>${p.imgs.length} ${t('fotografias','photos')}</span></figcaption></figure></a>`}).join('')}
+    ${[['w1','040','pampas-e-ciprestes'],['w2','006','ramos-de-noiva'],['w3','021','pormenores'],['w4','050','jantar-a-lareira'],['w5','064','mesas-em-branco']].map(([c,id,pid])=>{const p=PJ.find(x=>x.id===pid);return `<a class="${c} rv" href="${href('p-'+pid)}"><figure>${ph(id)}<figcaption><span>${esc(t(p.pt,p.en))}</span><span>${p.imgs.length} ${t('fotografias','photos')}</span></figcaption></figure></a>`}).join('')}
   </div>
 </div></section>
 
@@ -793,7 +793,7 @@ R.inicio={pt:'Início',en:'Home',title:['Alma Design Floral | Florista em Torres
 
 <section class="band" aria-labelledby="ath"><div class="wrap at">
   ${ph('068','rv')}
-  ${ph('061','ph2 rv')}
+  ${ph('053','ph2 rv')}
   <div class="t rv">
     <span class="lbl">Nº 05 · ${t('A Mara','Meet Mara')}</span>
     <h2 id="ath">${t('Um atelier no coração de Torres Vedras.','An atelier in the heart of Torres Vedras.')}</h2>
@@ -860,10 +860,10 @@ ${ph('052','wide',{eager:1,pos:'50% 60%'})}
 
 <section class="band" aria-labelledby="svh"><div class="wrap">
   <div class="sh"><h2 id="svh">${t('Do ramo à última mesa.','From the bouquet to the last table.')}</h2><div class="r"><p>${t('Trabalhamos todos os momentos do dia, ou apenas aqueles que fizerem sentido para vocês.','We can look after every part of the day, or just the parts that make sense for you.')}</p></div></div>
-  ${chap('',t('O ramo','The bouquet'),t('Uma joia que reflete a beleza e a singularidade do amor que simboliza. Escolhemos flores, cores e forma a pensar em quem o leva.','A jewel that reflects the beauty and uniqueness of the love it stands for. Flowers, colours and shape are chosen for the person carrying it.'),[t('Ramos de noiva personalizados','Bespoke bridal bouquets'),t('Ramos para damas de honor','Bridesmaids’ bouquets')],['001','006','015','014'])}
+  ${chap('',t('O ramo','The bouquet'),t('Uma joia que reflete a beleza e a singularidade do amor que simboliza. Escolhemos flores, cores e forma a pensar em quem o leva.','A jewel that reflects the beauty and uniqueness of the love it stands for. Flowers, colours and shape are chosen for the person carrying it.'),[t('Ramos de noiva personalizados','Bespoke bridal bouquets'),t('Ramos para damas de honor','Bridesmaids’ bouquets')],['001','006','009','014'])}
   ${chap('r',t('Acessórios','Accessories'),t('Lapelas, pulseiras, coroas e toucados. Pequenas peças que fazem a ligação entre as pessoas mais próximas do casal.','Boutonnieres, wrist corsages, crowns and headpieces. Small pieces that connect the people closest to the couple.'),[t('Flores para lapelas','Boutonnieres'),t('Acessórios florais para o cabelo','Floral hair accessories'),t('Pulseiras florais','Floral wrist corsages')],['021','025','026','017'])}
-  ${chap('',t('A cerimónia','The ceremony'),t('O ponto alto do dia. Altares, corredores, igrejas e espaços ao ar livre, com arranjos que respeitam o lugar.','The high point of the day. Altars, aisles, churches and outdoor spaces, with arrangements that respect the place.'),[t('Flores para a cerimónia','Ceremony flowers'),t('Decoração floral de igrejas','Church flowers'),t('Arcos, colunas e arranjos de chão','Arches, columns and ground arrangements'),t('Decoração floral de viaturas','Wedding car flowers')],['037','043','044','041'])}
-  ${chap('r',t('O jantar','The reception'),t('A hora do convívio e dos discursos. É à volta da mesa que se criam as memórias mais ricas, por isso cuidamos de cada centro e de cada pormenor.','Time for toasts and long conversations. Memories are made around the table, so we take care of every centrepiece and detail.'),[t('Centros de mesa','Table centrepieces'),t('Decoração floral da receção','Reception flowers'),t('Arranjos para espaços e entradas','Arrangements for venues and entrances')],['050','053','064','055'])}
+  ${chap('',t('A cerimónia','The ceremony'),t('O ponto alto do dia. Altares, corredores, igrejas e espaços ao ar livre, com arranjos que respeitam o lugar.','The high point of the day. Altars, aisles, churches and outdoor spaces, with arrangements that respect the place.'),[t('Flores para a cerimónia','Ceremony flowers'),t('Decoração floral de igrejas','Church flowers'),t('Arcos, colunas e arranjos de chão','Arches, columns and ground arrangements'),t('Decoração floral de viaturas','Wedding car flowers')],['000','043','042','044'])}
+  ${chap('r',t('O jantar','The reception'),t('A hora do convívio e dos discursos. É à volta da mesa que se criam as memórias mais ricas, por isso cuidamos de cada centro e de cada pormenor.','Time for toasts and long conversations. Memories are made around the table, so we take care of every centrepiece and detail.'),[t('Centros de mesa','Table centrepieces'),t('Decoração floral da receção','Reception flowers'),t('Arranjos para espaços e entradas','Arrangements for venues and entrances')],['050','053','064','058'])}
 </div></section>
 
 <section class="band ivory" aria-labelledby="prh"><div class="wrap">
@@ -881,7 +881,7 @@ ${ph('052','wide',{eager:1,pos:'50% 60%'})}
 </div></section>
 
 <section class="band ivory" aria-labelledby="evh"><div class="wrap sp">
-  ${ph('064','rv land')}
+  ${ph('065','rv land')}
   <div><span class="lbl">${t('Batizados e outras celebrações','Baptisms and other celebrations')}</span>
   <h2 id="evh">${t('Há mais momentos para celebrar.','There are more moments to celebrate.')}</h2>
   <p class="lead">${t('Composições florais adaptadas ao ambiente e à ocasião. Partilhem connosco as vossas ideias e criamos uma proposta à medida.','Floral arrangements suited to the setting and the occasion. Share your ideas and we will prepare a proposal for you.')}</p>
@@ -933,7 +933,7 @@ R.flores={pt:'Flores e ramos',en:'Flowers and bouquets',title:['Flores e Ramos e
   <p class="lead">${t('Há sempre uma razão para oferecer flores. Visite o atelier ou fale connosco para escolher um ramo ou uma composição para alguém especial, para a sua casa ou simplesmente para alegrar o dia.','There is always a reason to give flowers. Visit the atelier or get in touch to choose a bouquet or an arrangement for someone special, for your home or simply to brighten the day.')}</p>
   <div class="btns"><button class="btn" data-go="bdh">${t('Encomendar flores','Order flowers')}</button><a class="btn ghost" href="${MAPS}" rel="noopener">${t('Visitar o atelier','Visit the atelier')}</a></div></div>
   ${ph('012','i1',{eager:1,pos:'50% 55%'})}
-  ${ph('062','i2',{eager:1})}
+  ${ph('009','i2',{eager:1})}
 </section>
 
 <section class="band" aria-labelledby="cth"><div class="wrap">
@@ -1039,11 +1039,11 @@ R.atelier={pt:'O atelier',en:'The atelier',title:['O Atelier | Alma Design Flora
   <h2 id="loh">${t('Um atelier independente, de porta aberta.','An independent atelier with an open door.')}</h2>
   <p class="lead">${t('Na Rua Serpa Pinto, no coração de Torres Vedras. Pode entrar para escolher flores, pedir conselho ou falar sobre um casamento com calma.','On Rua Serpa Pinto, in the heart of Torres Vedras. Come in to choose flowers, ask for advice or talk about a wedding at your own pace.')}</p>
   <p>${t('Gostamos de fazer parte da vida da cidade, como no São Martinho, Compras e Vinho, nas ruas do centro histórico em novembro de 2024.','We like being part of town life, as at São Martinho, Compras e Vinho in the historic centre streets in November 2024.')}</p></div>
-  ${ph('063','rv land')}
+  ${ph('059','rv land')}
 </div></section>
 <section class="band" aria-labelledby="igh"><div class="wrap">
   <div class="sh"><h2 id="igh">${t('Um pouco do nosso dia a dia.','A little of our everyday.')}</h2><div class="r"><a class="tl" href="${IG}" rel="noopener">${t('Acompanhe-nos no Instagram','Follow us on Instagram')} @alma_designfloral ${IC.arr}</a></div></div>
-  <div class="ig">${['003','023','058','032','065','007'].map(id=>`<a href="${IG}" rel="noopener" aria-label="Instagram: ${esc(alt(id))}">${ph(id)}</a>`).join('')}</div>
+  <div class="ig">${['006','025','053','043','027','062'].map(id=>`<a href="${IG}" rel="noopener" aria-label="Instagram: ${esc(alt(id))}">${ph(id)}</a>`).join('')}</div>
 </div></section>
 <section class="band ivory"><div class="wrap cl"><h2>${t('Venha conhecer-nos.','Come and meet us.')}</h2><div><p>Rua Serpa Pinto, 21C · 2560-363 Torres Vedras</p><div class="btns"><a class="btn" href="${MAPS}" rel="noopener">${IC.pin} ${t('Como chegar','Get directions')}</a><a class="btn ghost" href="${href('contactos')}">${t('Contactos','Contact')}</a></div></div></div></section>`};
 
@@ -1154,7 +1154,7 @@ R.contactos={pt:'Contactos',en:'Contact',title:['Contactos e Atelier | Alma Desi
 </section>
 ${visit(t('O atelier.','The atelier.'))}
 <section class="band" aria-labelledby="fh2"><div class="wrap ctg">
-  <div><span class="lbl">${t('Pedido','Request')}</span><h2 id="fh2" style="margin-bottom:20px">${t('Conte-nos o que tem em mente.','Tell us what you have in mind.')}</h2><p class="lead">${L_PED()}</p>${ph('064','',{})}</div>
+  <div><span class="lbl">${t('Pedido','Request')}</span><h2 id="fh2" style="margin-bottom:20px">${t('Conte-nos o que tem em mente.','Tell us what you have in mind.')}</h2><p class="lead">${L_PED()}</p>${ph('050','',{pos:'50% 60%'})}</div>
   <div id="fwrap">${formHTML()}</div>
 </div></section>`};
 
