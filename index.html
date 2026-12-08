@@ -99,7 +99,7 @@ a.ph:hover img,a:hover>.ph img{transform:scale(1.025)}
 .hd.sc{border-bottom-color:var(--line);background:rgba(241,237,230,.97)}
 .hd .wrap{height:var(--hd);display:flex;align-items:center;gap:20px;position:relative}
 .brand{display:flex;align-items:center;height:48px;flex:none;color:var(--moss);border-radius:999px;transition:background .3s,padding .3s}
-.brand svg{display:block;width:112px;height:auto}
+.brand svg{display:block;width:128px;height:auto}
 .nav{display:flex;align-items:center;gap:clamp(18px,1.9vw,30px);position:absolute;left:50%;transform:translateX(-50%);height:48px;padding:0 28px;border-radius:999px;background:rgba(249,248,246,.92);box-shadow:0 1px 0 rgba(46,45,39,.06)}
 .hd .lang{margin-left:auto}
 .nav a{font:400 15px/1 var(--sans);text-decoration:none;color:var(--ink);padding:10px 0;position:relative;white-space:nowrap}
@@ -118,11 +118,11 @@ a.ph:hover img,a:hover>.ph img{transform:scale(1.025)}
 @media (max-width:1260px){.nav,.hd .lang,.hd .btn.cta{display:none}.mb{display:flex}.hd .wrap{gap:12px}}
 @media (max-width:1260px) and (min-width:520px){.hd .btn.cta{display:inline-flex;margin-left:auto}.mb{margin-left:0}}
 body.onhero .hd{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent}
-body.onhero .hd .brand{background:rgba(249,248,246,.94);padding:0 20px;box-shadow:0 1px 0 rgba(46,45,39,.06)}
+body.onhero .hd .brand{color:#fff;filter:drop-shadow(0 1px 8px rgba(0,0,0,.35))}
 body.onhero .hd .btn.cta{background:transparent;color:var(--ink);border-color:var(--ink)}
 body.onhero .hd .btn.cta:hover{background:var(--ink);color:#fff}
-body.onhero .mb{background:rgba(249,248,246,.94)}
-body.onhero .hd .btn.cta{background:rgba(249,248,246,.94);border-color:rgba(249,248,246,.94)}
+body.onhero .mb span,body.onhero .mb span::before,body.onhero .mb span::after{background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.3)}
+@media (max-width:860px){body.onhero .hd .btn.cta{background:transparent;color:#fff;border-color:#fff}}
 /* mobile menu */
 .mm{position:fixed;inset:0;z-index:60;background:var(--paper);display:flex;flex-direction:column;padding:0 var(--gut) max(24px,env(safe-area-inset-bottom));visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s;overflow-y:auto}
 .mm.open{visibility:visible;opacity:1;transition:opacity .3s}
@@ -206,7 +206,7 @@ body.onhero .hd .btn.cta{background:rgba(249,248,246,.94);border-color:rgba(249,
 .hx{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;height:calc(100svh - var(--pv));min-height:560px;margin-top:calc(-1 * var(--hd));background:var(--paper);overflow:hidden}
 .hx-ph{position:relative;overflow:hidden;background:#3a3b2f}
 .hx-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:hxz 2.6s cubic-bezier(.2,.7,.2,1) both}
-.hx-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,20,15,.45),rgba(20,20,15,0) 22%,rgba(20,20,15,0) 66%,rgba(20,20,15,.62))}
+.hx-ph::after{content:"";position:absolute;inset:0;background:radial-gradient(460px 230px at calc(var(--edge) + 64px) 60px,rgba(20,20,15,.66),rgba(20,20,15,0)),linear-gradient(to bottom,rgba(20,20,15,.42),rgba(20,20,15,0) 24%,rgba(20,20,15,0) 66%,rgba(20,20,15,.62))}
 @keyframes hxz{from{transform:scale(1.07)}to{transform:none}}
 .hx-fd{position:relative;background:var(--paper)}
 .hx-fd .cosmos{position:absolute;left:0;right:0;bottom:0;height:110px;opacity:.28}
@@ -225,7 +225,7 @@ body.onhero .hd .btn.cta{background:rgba(249,248,246,.94);border-color:rgba(249,
  .hx{display:flex;flex-direction:column;justify-content:flex-end}
  .hx-ph{position:absolute;inset:0}
  .hx-fd,.hx-cap{display:none}
- .hx-ph::after{background:linear-gradient(to bottom,rgba(20,20,15,.4),rgba(20,20,15,0) 14%,rgba(20,20,15,.1) 24%,rgba(20,20,15,.66) 46%,rgba(20,20,15,.9) 100%)}
+ .hx-ph::after{background:radial-gradient(320px 200px at calc(var(--gut) + 64px) 56px,rgba(20,20,15,.6),rgba(20,20,15,0)),linear-gradient(to bottom,rgba(20,20,15,.45),rgba(20,20,15,0) 16%,rgba(20,20,15,.1) 24%,rgba(20,20,15,.66) 46%,rgba(20,20,15,.9) 100%)}
  .hx-c .lbl,.hx-t{text-shadow:0 1px 14px rgba(0,0,0,.45)}
  .hx-c{position:relative;left:auto;right:auto;top:auto;transform:none;padding:0 var(--gut)}
  .hx-c .lbl{color:#fff;margin-bottom:14px}
