@@ -226,14 +226,14 @@ body.onhero .hd .btn.cta:hover{background:var(--ink);color:#fff}
 @media (max-width:860px){.hx-ph img{object-position:var(--pm,50% 40%)}}
 .hx-fd{position:relative;background:var(--paper)}
 .hx-fd .cosmos{position:absolute;left:0;right:0;bottom:0;height:150px;opacity:.3}
-.hx-c{position:absolute;left:50%;right:0;top:46%;transform:translateY(-50%);padding:0 var(--edge) 0 clamp(36px,5vw,96px);z-index:2}
+.hx-c{position:absolute;left:50%;right:0;top:52%;transform:translateY(-50%);padding:0 var(--edge) 0 clamp(36px,5vw,96px);z-index:2}
 .hx-c .lbl{margin-bottom:26px;animation:hxu 1.2s .15s cubic-bezier(.2,.7,.2,1) both}
 .hx-t{margin:0;font:400 clamp(54px,7vw,124px)/.9 var(--serif);letter-spacing:-.01em;text-transform:uppercase;color:var(--ink)}
 .hx-t span{display:block;white-space:nowrap;animation:hxu 1.4s .3s cubic-bezier(.2,.7,.2,1) both}
 .hx-t .b{animation-delay:.45s}
 @keyframes hxu{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .hx-cap{position:absolute;left:var(--edge);bottom:40px;z-index:2;margin:0;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45);font:500 12.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase}
-.hx-bt{position:absolute;left:calc(50% + clamp(36px,5vw,96px));right:var(--edge);bottom:clamp(40px,7vh,84px);max-width:520px;z-index:2}
+.hx-bt{position:static;max-width:520px;margin-top:clamp(26px,4vh,40px);animation:hxu 1.4s .6s cubic-bezier(.2,.7,.2,1) both}
 .hx-bt p{color:var(--muted);font-size:17px;margin-bottom:24px}
 .hx-bt .btns{flex-wrap:nowrap}
 @media (max-width:1100px){.hx-bt .btns{flex-wrap:wrap}}
@@ -248,7 +248,7 @@ body.onhero .hd .btn.cta:hover{background:var(--ink);color:#fff}
  .hx-c::before{content:'';position:absolute;left:0;right:0;top:-110px;bottom:-2px;z-index:-1;background:linear-gradient(to bottom,rgba(241,237,230,0),rgba(241,237,230,.7) 50px,rgba(241,237,230,.95) 92px,var(--paper) 110px)}
  .hx-c .lbl{margin-bottom:12px}
  .hx-t{font-size:clamp(44px,12.5vw,76px)}
- .hx-bt{position:relative;left:auto;right:auto;bottom:auto;max-width:none;background:var(--paper);padding:14px var(--gut) calc(26px + env(safe-area-inset-bottom))}
+ .hx-bt{max-width:none;margin-top:0;animation:none;padding:14px 0 calc(26px + env(safe-area-inset-bottom))}
  .hx-bt p{font-size:16px;margin-bottom:18px}
  .hx-bt .btns{flex-wrap:wrap;gap:10px}
  .hx-bt .btn{padding-left:18px;padding-right:18px}
@@ -777,12 +777,12 @@ R.inicio={pt:'Início',en:'Home',title:['Alma Design Floral | Florista em Torres
   <div class="hx-sl"><a id="hxcap" href="${href('p-'+HERO[0][6])}">${t(HERO[0][3],HERO[0][4])} ${IC.arr}</a>${HERO.length>1?'':'<!--'}<div class="hx-bars" role="group" aria-label="${t('Fotografias','Photographs')}">${HERO.map((h,i)=>`<button type="button" data-i="${i}" aria-label="${t('Fotografia','Photo')} ${i+1} / ${HERO.length}" aria-current="${i===0}"></button>`).join('')}</div>${HERO.length>1?'':'-->'}</div>
   <div class="hx-fd"><div class="cosmos" aria-hidden="true"></div></div>
   <div class="hx-c"><p class="lbl">${t('Atelier de design floral · Torres Vedras','Floral design atelier · Torres Vedras')}</p>
-  <h1 id="h1" class="hx-t"><span class="a">${t('Flores','Flowers')}</span><span class="b">${t('com alma','with soul')}</span></h1></div>
+  <h1 id="h1" class="hx-t"><span class="a">${t('Flores','Flowers')}</span><span class="b">${t('com alma','with soul')}</span></h1>
   <div class="hx-bt">
     <p>${t('Design floral em Torres Vedras, para os dias especiais e para os pequenos gestos de todos os dias.','Floral design in Torres Vedras, for the big days and for the small gestures of every day.')}</p>
     <div class="btns"><a class="btn dark" href="${href('pedido')}">${t('Pedir orçamento','Request a quote')} ${IC.arr}</a><a class="btn ghost" href="${href('portefolio')}">${t('Ver o nosso trabalho','See our work')} ${IC.arr}</a></div>
     <p class="hx-rate"><b aria-hidden="true">★★★★★</b><span><strong>5,0</strong> Casamentos.pt</span><span aria-hidden="true">·</span><span><strong>4,7</strong> Google</span></p>
-  </div>
+  </div></div>
 </section>
 
 <section class="band"><div class="wrap intro">
