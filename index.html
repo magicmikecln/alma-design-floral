@@ -680,10 +680,10 @@ const P=[
 ['068','atelier','Salão com mesa posta e arranjos de verdura','Hall with a laid table and greenery'],
 ];
 const HERO=[
- ['h052','Sala de jantar de casamento com lustres, um arranjo floral suspenso sobre a lareira e flores aos pés da mesa principal','Wedding dining room with chandeliers, a floral garland above the fireplace and flowers at the foot of the top table','Decoração da receção · Casamentos 2025','Reception flowers · Weddings 2025','50% 40%','jantar-a-lareira'],
- ['004','Noiva com coroa de flores e ramo em tons de rosa e pêssego','Bride with a floral crown and a blush and peach bouquet','Ramo de noiva e coroa de flores · Casamentos 2025','Bridal bouquet and floral crown · Weddings 2025','50% 30%','ramos-de-noiva'],
- ['037','Altar ao ar livre entre ciprestes, com colunas de pampas e flores secas','Outdoor altar between cypress trees, with columns of pampas and dried flowers','Altar entre ciprestes · Casamentos 2025','Altar between cypress trees · Weddings 2025','50% 60%','pampas-e-ciprestes'],
- ['035','Noivos entre ciprestes, ladeados por arranjos florais','Couple between cypress trees, framed by floral arrangements','Arranjos de chão para a cerimónia · Casamentos 2025','Ground arrangements for the ceremony · Weddings 2025','50% 45%','pampas-e-ciprestes']];
+ ['h052','Sala de jantar de casamento com lustres, um arranjo floral suspenso sobre a lareira e flores aos pés da mesa principal','Wedding dining room with chandeliers, a floral garland above the fireplace and flowers at the foot of the top table','Decoração da receção','Reception flowers','50% 40%','jantar-a-lareira'],
+ ['004','Noiva com coroa de flores e ramo em tons de rosa e pêssego','Bride with a floral crown and a blush and peach bouquet','Ramo de noiva e coroa de flores','Bridal bouquet and floral crown','50% 30%','ramos-de-noiva'],
+ ['037','Altar ao ar livre entre ciprestes, com colunas de pampas e flores secas','Outdoor altar between cypress trees, with columns of pampas and dried flowers','Altar entre ciprestes','Altar between cypress trees','50% 60%','pampas-e-ciprestes'],
+ ['035','Noivos entre ciprestes, ladeados por arranjos florais','Couple between cypress trees, framed by floral arrangements','Arranjos de chão para a cerimónia','Ground arrangements for the ceremony','50% 45%','pampas-e-ciprestes']];
 const PM=Object.fromEntries(P.map(p=>[p[0],p]));
 const alt=id=>PM[id]?(lang==='en'?PM[id][3]:PM[id][2]):'';
 const img=(id,o={})=>{const m=IMG[id];if(!m)return'';return `<img src="${m.s}" width="${m.w}" height="${m.h}" alt="${o.alt===''?'':esc(o.alt||alt(id))}" ${o.eager?'':'loading="lazy" decoding="async"'} style="${o.pos?'object-position:'+o.pos:''}">`};
@@ -1235,7 +1235,7 @@ function render(){
 /* ---------------- behaviour ---------------- */
 let LBL=[],LBI=0;const lb=document.getElementById('lb');
 function lbShow(){const id=LBL[LBI];const m=IMG[id];const im=document.getElementById('lbi');im.src=m.s;im.alt=alt(id);
- document.getElementById('lbc').textContent=alt(id)+(PM[id]?' · '+t('Casamentos 2025','Weddings 2025'):'');document.getElementById('lbn').textContent=`${LBI+1} / ${LBL.length}`;
+ document.getElementById('lbc').textContent=alt(id);document.getElementById('lbn').textContent=`${LBI+1} / ${LBL.length}`;
  document.getElementById('lbp').innerHTML=IC.la;document.getElementById('lbnx').innerHTML=IC.arr;
  document.getElementById('lbp').setAttribute('aria-label',t('Fotografia anterior','Previous photo'));document.getElementById('lbnx').setAttribute('aria-label',t('Fotografia seguinte','Next photo'));document.getElementById('lbx').setAttribute('aria-label',t('Fechar','Close'));lb.setAttribute('aria-label',t('Galeria','Gallery'))}
 let lbOpener=null;
