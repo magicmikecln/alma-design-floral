@@ -464,6 +464,20 @@ body.onhero .hd .btn.cta:hover{background:var(--ink);color:#fff}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0 8px}
 .acts .btn{justify-content:flex-start}
 @media (max-width:420px){.acts{grid-template-columns:1fr}}
+/* contact page */
+.ctp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start;padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(64px,8vw,112px)}
+.ctp .ci{position:sticky;top:calc(var(--hd) + 32px)}
+.ctp h1{margin-bottom:22px}
+.cl2{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--line)}
+.cl2 li{border-bottom:1px solid var(--line)}
+.cl2 a{display:flex;align-items:center;gap:16px;padding:16px 0;text-decoration:none;font-size:16.5px;color:var(--ink);min-height:44px}
+.cl2 a .ico{width:20px;height:20px;color:var(--deep);flex:none}
+.cl2 small{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.cl2 a:hover span{text-decoration:underline;text-underline-offset:4px}
+.cf{background:var(--ivory);border:1px solid var(--line);border-radius:4px;padding:clamp(24px,3.5vw,48px)}
+.cf h2{font-size:clamp(28px,2.6vw,38px);margin-bottom:10px}
+.cf .fm{max-width:none}
+@media (max-width:900px){.ctp{grid-template-columns:1fr}.ctp .ci{position:static}}
 /* --- portfolio --- */
 .flt{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 28px;border-bottom:1px solid var(--line)}
 .flt button{background:none;border:0;padding:12px 0;font:400 15px/1 var(--sans);cursor:pointer;color:var(--muted);border-bottom:1px solid transparent;margin-bottom:-1px;min-height:44px}
@@ -1063,7 +1077,7 @@ function formHTML(){
  let h=`<form id="ef" class="fm" novalidate aria-busy="${sending}">`;
  if(F.status==='err')h+=`<div class="state bad" role="alert" tabindex="-1" id="fstate" style="margin-bottom:28px;padding:24px 28px"><h2 style="font-size:28px;margin-bottom:8px">${t('Não foi possível enviar o pedido.','We could not send your request.')}</h2><p style="margin:0">${t('Tente novamente ou fale connosco por telefone ou WhatsApp.','Please try again, or call or message us on WhatsApp.')} <a href="tel:${TEL1}">962 688 736</a> · <a href="${waLink()}" rel="noopener">WhatsApp</a></p></div>`;
  if(errs.length)h+=`<div class="sum" role="alert" tabindex="-1" id="fsum"><strong>${t('Falta completar alguns campos:','A few fields need attention:')}</strong><ul>${errs.map(k=>`<li><a href="#q-${k}" data-focus="q-${k}">${E[k]}</a></li>`).join('')}</ul></div>`;
- h+=`<fieldset class="fs"><legend>${t('Qual é o seu pedido?','What is your request about?')}</legend><div class="types">${TYPES().map(([k,l])=>`<label class="chip"><input type="radio" name="type" value="${k}" ${ty===k?'checked':''} ${E.type?'aria-invalid="true"':''}><span>${l}</span></label>`).join('')}</div>${E.type?`<p class="err" id="e-type">${IC.al}<span>${E.type}</span></p>`:''}</fieldset>`;
+ h+=`<fieldset class="fs"><legend>${t('Qual é o seu pedido?','What is your request about?')} <span class="op" style="font:400 14px var(--sans);color:var(--muted)">${t('(opcional)','(optional)')}</span></legend><div class="types">${TYPES().map(([k,l])=>`<label class="chip"><input type="radio" name="type" value="${k}" ${ty===k?'checked':''} ${E.type?'aria-invalid="true"':''}><span>${l}</span></label>`).join('')}</div>${E.type?`<p class="err" id="e-type">${IC.al}<span>${E.type}</span></p>`:''}</fieldset>`;
  if(ty){
   if(ty==='casamento'){
    h+=`<fieldset class="fs"><legend>${t('O vosso casamento','Your wedding')}</legend><div class="row">${fld('data',t('Data do casamento','Wedding date'),inp('data','date'))}${fld('local',t('Local da celebração','Venue'),inp('local','text','autocomplete="off"'),{hint:t('Pode ser só a localidade, se ainda não tiverem espaço.','The town is fine if you have not chosen a venue yet.')})}</div>
@@ -1081,15 +1095,15 @@ function formHTML(){
    ${fld('pref',t('Preferências de flores ou cores','Flower or colour preferences'),inp('pref','text'),{opt:1})}${fld('orc',t('Orçamento indicativo','Indicative budget'),sel('orc',BUD()),{opt:1})}
    <div class="f"><span class="fl" id="l-modo">${t('Recolha no atelier ou entrega','Collection or delivery')}</span><div class="chips" role="radiogroup" aria-labelledby="l-modo"><label class="chip"><input type="radio" name="modo" value="rec" ${F.modo==='rec'?'checked':''}><span>${t('Recolha no atelier','Collect from the atelier')}</span></label><label class="chip"><input type="radio" name="modo" value="ent" ${F.modo==='ent'?'checked':''}><span>${t('Entrega (a combinar)','Delivery (to arrange)')}</span></label></div>${E.modo?`<p class="err" id="e-modo">${IC.al}<span>${E.modo}</span></p>`:''}</div></fieldset>`;
   }
+ }
   h+=`<fieldset class="fs"><legend>${t('Os seus contactos','Your details')}</legend><div class="row">${fld('nome',t('Nome','Name'),inp('nome','text','autocomplete="name"'))}${fld('email','Email',inp('email','email','autocomplete="email" inputmode="email"'))}</div>
   ${fld('tel',t('Telefone','Phone'),inp('tel','tel','autocomplete="tel"'),{opt:1})}
-  ${fld('msg',t('Mensagem','Message'),ta('msg'),{opt:ty!=='outro'})}
+  ${fld('msg',t('Mensagem','Message'),ta('msg',ty?'':t('Conte-nos o que procura: a ocasião, a data, as flores de que gosta…','Tell us what you are looking for: the occasion, the date, the flowers you like…')),{opt:!!ty&&ty!=='outro'})}
   <label class="ck"><input type="checkbox" name="mk" ${F.mk?'checked':''}><span>${t('Gostaria de receber novidades ocasionais do atelier por email.','I would like to receive occasional news from the atelier by email.')} <span class="op" style="color:var(--muted)">${t('(opcional)','(optional)')}</span></span></label>
   <p class="hint">${t('Usamos os seus dados apenas para responder a este pedido.','We only use your details to reply to this request.')} <a href="${href('privacidade')}">${t('Informação de privacidade','Privacy information')}</a></p></fieldset>
   <div class="btns"><button class="btn" type="submit" ${sending?'disabled aria-disabled="true"':''}>${sending?`<span class="spin" aria-hidden="true"></span> ${t('A enviar o seu pedido...','Sending your request...')}`:t('Enviar pedido','Send request')}</button></div>
   <label class="ck demo" style="margin-top:18px"><input type="checkbox" name="simErr" ${F.simErr?'checked':''}><span><strong>${t('Pré-visualização:','Preview:')}</strong> ${t('o formulário não envia dados. Marque para simular um erro de envio.','this form does not send any data. Tick to simulate a sending error.')}</span></label>`;
   if(ty==='casamento'||ty==='ramo')h+=`<div class="wa"><h3>${t('Prefere falar connosco por WhatsApp?','Prefer to talk on WhatsApp?')}</h3><p class="hint" style="margin-bottom:16px">${t('Preparamos a mensagem com o que já preencheu.','We prepare the message with what you have filled in.')}</p><a class="btn ghost" id="fwa" href="${waLink(fMsg())}" rel="noopener">${IC.wa} ${t('Continuar no WhatsApp','Continue on WhatsApp')}</a></div>`;
- }else h+=`<p class="hint">${t('Escolha uma opção para continuar. Pode também','Choose an option to continue. You can also')} <a href="${waLink()}" rel="noopener">${t('falar connosco por WhatsApp','message us on WhatsApp')}</a>.</p>`;
  return h+'</form>'}
 function fMsg(){const L=[t('Olá, Alma Design Floral!','Hello, Alma Design Floral!'),''];
  if(F.type==='casamento'){L.push(t('Gostaria de pedir informações sobre as flores para o meu casamento.','I would like some information about flowers for our wedding.'),'');
@@ -1098,7 +1112,7 @@ function fMsg(){const L=[t('Olá, Alma Design Floral!','Hello, Alma Design Flora
  else{L.push(t('Gostaria de encomendar flores.','I would like to order flowers.'),'');if(F.occ)L.push(t('Ocasião: ','Occasion: ')+lab(OCC(),F.occ));if(F.data)L.push(t('Data: ','Date: ')+fmtDate(F.data));if(F.pref)L.push(t('Preferências: ','Preferences: ')+F.pref);if(F.modo)L.push(F.modo==='rec'?t('Recolha no atelier','Collection from the atelier'):t('Entrega (a combinar)','Delivery (to arrange)'));}
  if(F.msg)L.push(t('Mensagem: ','Message: ')+F.msg);if(F.nome)L.push('',F.nome);L.push('',t('Até breve!','Thank you!'));return L.join('\n')}
 function validate(){E={};const req=t('Este campo é obrigatório.','This field is required.');
- if(!F.type){E.type=t('Escolha o tipo de pedido.','Choose the type of request.');return}
+ 
  if(!F.nome.trim())E.nome=t('Indique o seu nome.','Please enter your name.');
  if(!F.email.trim())E.email=t('Indique o seu email para lhe podermos responder.','Please enter your email so we can reply.');
  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(F.email.trim()))E.email=t('Verifique o endereço de email, por exemplo nome@dominio.pt.','Please check the email address, for example name@domain.com.');
@@ -1108,7 +1122,7 @@ function validate(){E={};const req=t('Este campo é obrigatório.','This field i
  if(F.type==='casamento'){if(!F.local.trim())E.local=t('Indique o local ou a localidade.','Please enter the venue or town.');if(!F.arr.length)E.arr=t('Escolha pelo menos uma opção, ou “Ainda não sabemos”.','Choose at least one option, or “We are not sure yet”.')}
  if(F.type==='evento'&&!F.evt.trim())E.evt=req;
  if(F.type==='ramo'){if(!F.occ)E.occ=t('Escolha a ocasião.','Choose the occasion.');if(!F.modo)E.modo=t('Escolha recolha ou entrega.','Choose collection or delivery.')}
- if(F.type==='outro'&&!F.msg.trim())E.msg=t('Conte-nos um pouco sobre o seu pedido.','Tell us a little about your request.');
+ if((!F.type||F.type==='outro')&&!F.msg.trim())E.msg=t('Conte-nos um pouco sobre o seu pedido.','Tell us a little about your request.');
  if(F.fileErr)E.files=F.fileErr}
 function readForm(f){if(!f)return;const fd=new FormData(f);
  ['nome','email','tel','data','local','conv','orc','ref','msg','evt','occ','pref','modo','type'].forEach(k=>{if(f.elements[k])F[k]=fd.get(k)??F[k]});
@@ -1137,22 +1151,25 @@ R['pedido-flores']={...R.pedido,r:()=>formPage(t('Um ramo à sua medida.','A bou
 R.contactos={pt:'Contactos',en:'Contact',title:['Contactos e Atelier | Alma Design Floral, Torres Vedras','Contact and Atelier | Alma Design Floral, Torres Vedras'],
  desc:['Visite o atelier na Rua Serpa Pinto, 21C, em Torres Vedras, ou fale connosco por telefone, WhatsApp ou email.','Visit the atelier at Rua Serpa Pinto, 21C, Torres Vedras, or contact us by phone, WhatsApp or email.'],
  r:()=>`
-<section class="wrap phd" aria-labelledby="h1" style="padding-bottom:40px"><span class="lbl">${t('Contactos','Contact')}</span>
-  <h1 id="h1">${t('Vamos dar vida às suas ideias.','Let’s bring your ideas to life.')}</h1>
-  <p class="lead">${t('Visite o atelier no centro de Torres Vedras ou entre em contacto para falar sobre a sua encomenda ou celebração.','Visit the atelier in the centre of Torres Vedras or get in touch about your order or celebration.')}</p>
-  <div class="acts">
-    <a class="btn ghost" href="tel:${TEL1}">${IC.ph} ${t('Ligar','Call')} · 962 688 736</a>
-    <a class="btn ghost" href="${waLink()}" rel="noopener">${IC.wa} WhatsApp · 964 020 117</a>
-    <a class="btn ghost" href="mailto:${MAIL}">${IC.ml} ${t('Enviar email','Send an email')}</a>
-    <a class="btn ghost" href="${MAPS}" rel="noopener">${IC.pin} ${t('Como chegar','Get directions')}</a>
+<section class="wrap ctp" aria-labelledby="h1">
+  <div class="ci">
+    <span class="lbl">${t('Contactos','Contact')}</span>
+    <h1 id="h1">${t('Vamos dar vida às suas ideias.','Let’s bring your ideas to life.')}</h1>
+    <p class="lead">${t('Escreva-nos aqui, fale connosco por WhatsApp ou passe pelo atelier no centro de Torres Vedras.','Write to us here, message us on WhatsApp or drop by the atelier in the centre of Torres Vedras.')}</p>
+    <ul class="cl2">
+      <li><a href="tel:${TEL1}">${IC.ph}<span><small>${t('Telefone','Phone')}</small>962 688 736</span></a></li>
+      <li><a href="${waLink()}" rel="noopener">${IC.wa}<span><small>WhatsApp</small>964 020 117</span></a></li>
+      <li><a href="mailto:${MAIL}">${IC.ml}<span><small>Email</small>${MAIL}</span></a></li>
+      <li><a href="${MAPS}" rel="noopener">${IC.pin}<span><small>${t('Atelier','Atelier')}</small>Rua Serpa Pinto, 21C, Torres Vedras</span></a></li>
+    </ul>
   </div>
-  <p class="hint">Email: ${MAIL} · ${t('Telefone alternativo','Alternative phone')}: <a href="tel:${TEL2}">964 020 117</a></p>
+  <div class="cf" aria-labelledby="fh2">
+    <h2 id="fh2">${t('Envie-nos uma mensagem','Send us a message')}</h2>
+    <p class="hint" style="margin:0 0 24px">${t('Para casamentos e eventos, escolha o tipo de pedido para lhe fazermos as perguntas certas.','For weddings and events, choose the request type so we can ask the right questions.')}</p>
+    <div id="fwrap">${formHTML()}</div>
+  </div>
 </section>
-${visit(t('O atelier.','The atelier.'))}
-<section class="band" aria-labelledby="fh2"><div class="wrap ctg">
-  <div><span class="lbl">${t('Pedido','Request')}</span><h2 id="fh2" style="margin-bottom:20px">${t('Conte-nos o que tem em mente.','Tell us what you have in mind.')}</h2><p class="lead">${L_PED()}</p>${ph('050','',{pos:'50% 60%'})}</div>
-  <div id="fwrap">${formHTML()}</div>
-</div></section>`};
+${visit(t('Venha visitar-nos.','Come and visit us.'))}`};
 
 R.privacidade={pt:'Privacidade',en:'Privacy',title:['Privacidade e informação legal | Alma Design Floral','Privacy and legal information | Alma Design Floral'],desc:['Informação sobre o tratamento de dados pessoais e informação legal.','Information on personal data and legal information.'],
  r:()=>{const tb=`<span class="tbc">${t('a confirmar','to confirm')}</span>`;return `
@@ -1230,7 +1247,7 @@ function render(){
  const sy=window.scrollY;
  document.getElementById('main').innerHTML=pg.r();
  if(same)window.scrollTo(0,sy);else{window.scrollTo(0,0);if(prevRoute!==null){const h=document.getElementById('h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}}
- prevRoute=r;closeMenu();bind();heroState();
+ prevRoute=r;closeMenu();bind();if(typeof fabState==='function')fabState();else heroState();
 }
 /* ---------------- behaviour ---------------- */
 let LBL=[],LBI=0;const lb=document.getElementById('lb');
@@ -1283,7 +1300,7 @@ function heroSlides(){clearInterval(hxT);const box=document.getElementById('hxph
  if(rm){bars[0].setAttribute('aria-current','true')}else{bars[0].setAttribute('aria-current','false');show(0)}
  run()}
 function rerenderForm(focusSel){const w=document.getElementById('fwrap');if(!w)return;w.innerHTML=formHTML();bindForm();if(focusSel){const el=document.querySelector(focusSel);if(el)el.focus()}}
-function clearErr(n){delete E[n];const f=document.getElementById('ef');if(!f)return;f.querySelectorAll(`[name="${n}"]`).forEach(el=>el.removeAttribute('aria-invalid'));const e=document.getElementById('e-'+n);if(e)e.remove();const li=f.querySelector(`#fsum a[data-focus="q-${n}"]`);if(li)li.parentElement.remove();const sm=document.getElementById('fsum');if(sm&&!sm.querySelector('li'))sm.remove()}
+function clearErr(n){delete E[n];const f=document.getElementById('ef');if(!f)return;f.querySelectorAll(`[name="${n}"]`).forEach(el=>el.removeAttribute('aria-invalid'));const e=document.getElementById('e-'+n);if(e)e.remove();}
 function bindForm(){
  const f=document.getElementById('ef');const nb=document.getElementById('fnew');
  if(nb)nb.onclick=()=>{Object.assign(F,{type:'',nome:'',email:'',tel:'',data:'',local:'',conv:'',arr:[],orc:'',ref:'',msg:'',evt:'',occ:'',pref:'',modo:'',files:[],fileErr:'',mk:false,status:'idle'});E={};rerenderForm('[name=type]')};
@@ -1292,9 +1309,9 @@ function bindForm(){
   if(n==='type'){readForm(f);E={};F.status='idle';rerenderForm(`[name=type][value="${F.type}"]`);return}
   if(n==='files'){const fs=[...e.target.files];F.fileErr='';if(fs.length>5)F.fileErr=t('Pode enviar até 5 imagens.','You can send up to 5 images.');else if(fs.some(x=>!/^image\/(jpeg|png|webp|heic)$/.test(x.type)))F.fileErr=t('Use apenas imagens JPG, PNG ou WEBP.','Please use JPG, PNG or WEBP images only.');else if(fs.some(x=>x.size>8e6))F.fileErr=t('Cada imagem deve ter no máximo 8 MB.','Each image must be 8 MB or less.');
    F.files=F.fileErr?[]:fs.map(x=>x.name);readForm(f);if(F.fileErr)E.files=F.fileErr;else delete E.files;rerenderForm('#q-files');return}
-  readForm(f);if(E[n]){const old=E;validate();const still=E[n];E=old;if(!still)clearErr(n)}
+  readForm(f);
   const wa=document.getElementById('fwa');if(wa)wa.href=waLink(fMsg())});
- f.addEventListener('input',()=>{readForm(f);const wa=document.getElementById('fwa');if(wa)wa.href=waLink(fMsg())});
+ f.addEventListener('input',e=>{readForm(f);const n=e.target.name;if(E[n]){const old=E;validate();const still=E[n];E=old;if(!still)clearErr(n)}const wa=document.getElementById('fwa');if(wa)wa.href=waLink(fMsg())});
  f.querySelectorAll('[data-focus]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById(a.dataset.focus)||f.querySelector(`[name="${a.dataset.focus.slice(2)}"]`);if(el){el.focus();el.scrollIntoView({block:'center',behavior:'smooth'})}});
  f.addEventListener('submit',e=>{e.preventDefault();readForm(f);validate();
   if(Object.keys(E).length){F.status=F.status==='err'?'err':'idle';rerenderForm('#fsum');return}
@@ -1311,7 +1328,8 @@ mm.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(closeMenu,0)
 /* header + fab */
 const hd=document.getElementById('hd'),fab=document.getElementById('fab');
 function heroState(){const h=document.querySelector('.hx-ph');document.body.classList.toggle('onhero',!!h&&scrollY<h.offsetHeight-90)}
-addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('sc',y>8);heroState();fab.classList.toggle('on',y>500&&!route.startsWith('pedido')&&route!=='contactos'&&route!=='flores')},{passive:true});
+function fabState(){const y=scrollY;hd.classList.toggle('sc',y>8);heroState();fab.classList.toggle('on',y>500&&!route.startsWith('pedido')&&route!=='contactos'&&route!=='flores')}
+addEventListener('scroll',fabState,{passive:true});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const jg=document.getElementById('jg');if(jg){const p=[...jg.querySelectorAll('button')];if(p.length){const ids=jg.dataset.ids?jg.dataset.ids.split(','):null;if(ids)justify(jg,ids);else{const k=document.querySelector('[data-f][aria-pressed=true]');if(k)k.click()}}}},200)});
 addEventListener('hashchange',render);
 document.getElementById('skip').onclick=e=>{e.preventDefault();document.getElementById('main').focus()};
