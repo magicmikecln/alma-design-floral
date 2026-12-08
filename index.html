@@ -205,11 +205,26 @@ body.onhero .hd .btn.cta:hover{background:var(--ink);color:#fff}
 /* --- home hero: one photograph, one field, the name across both --- */
 .hx{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;height:calc(100svh - var(--pv));min-height:560px;margin-top:calc(-1 * var(--hd));background:var(--paper);overflow:hidden}
 .hx-ph{position:relative;overflow:hidden;background:#3a3b2f}
-.hx-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:hxz 2.6s cubic-bezier(.2,.7,.2,1) both}
-.hx-ph::after{content:"";position:absolute;inset:0;background:radial-gradient(620px 320px at calc(var(--edge) + 40px) 30px,rgba(20,20,15,.82),rgba(20,20,15,.45) 45%,rgba(20,20,15,0)),linear-gradient(to bottom,rgba(20,20,15,.42),rgba(20,20,15,0) 24%,rgba(20,20,15,0) 66%,rgba(20,20,15,.62))}
-@keyframes hxz{from{transform:scale(1.07)}to{transform:none}}
+.hx-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transition:opacity 1.6s ease}
+.hx-ph img.on{opacity:1;animation:hxz 8s linear both}
+.hx-sl{position:absolute;left:var(--edge);right:calc(50% + clamp(20px,2.4vw,40px));bottom:36px;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;color:#fff}
+.hx-sl a{color:#fff;text-decoration:none;font:500 12.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.45);display:inline-flex;gap:10px;align-items:center}
+.hx-sl a:hover{text-decoration:underline;text-underline-offset:5px}
+.hx-sl a svg{width:14px;height:14px}
+.hx-bars{display:flex;gap:6px;flex:none}
+.hx-bars button{width:34px;height:28px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.hx-bars button::before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:rgba(255,255,255,.4)}
+.hx-bars button::after{content:"";position:absolute;left:0;top:13px;height:2px;width:0;background:#fff}
+.hx-bars button[aria-current=true]::after{width:100%;transition:width var(--slide,7s) linear}
+.hx-bars button.done::after{width:100%}
+.hx-bars button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hx-rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--muted)}
+.hx-rate b{color:#7E5410;letter-spacing:2px;font-weight:400;font-size:15px}
+.hx-rate strong{color:var(--ink);font-weight:500}
+.hx-ph::after{content:"";position:absolute;inset:0;background:radial-gradient(620px 320px at calc(var(--edge) + 40px) 30px,rgba(20,20,15,.82),rgba(20,20,15,.45) 45%,rgba(20,20,15,0)),linear-gradient(to bottom,rgba(20,20,15,.42),rgba(20,20,15,0) 24%,rgba(20,20,15,0) 62%,rgba(20,20,15,.72))}
+@keyframes hxz{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hx-fd{position:relative;background:var(--paper)}
-.hx-fd .cosmos{position:absolute;left:0;right:0;bottom:0;height:110px;opacity:.28}
+.hx-fd .cosmos{position:absolute;left:0;right:0;bottom:0;height:150px;opacity:.3}
 .hx-c{position:absolute;left:50%;right:0;top:46%;transform:translateY(-50%);padding:0 var(--edge) 0 clamp(36px,5vw,96px);z-index:2}
 .hx-c .lbl{margin-bottom:26px;animation:hxu 1.2s .15s cubic-bezier(.2,.7,.2,1) both}
 .hx-t{margin:0;font:400 clamp(54px,7vw,124px)/.9 var(--serif);letter-spacing:-.01em;text-transform:uppercase;color:var(--ink)}
@@ -224,7 +239,9 @@ body.onhero .hd .btn.cta:hover{background:var(--ink);color:#fff}
 @media (max-width:860px){
  .hx{display:flex;flex-direction:column;justify-content:flex-end}
  .hx-ph{position:absolute;inset:0}
- .hx-fd,.hx-cap{display:none}
+ .hx-fd,.hx-cap,.hx-sl a{display:none}
+ .hx-sl{left:auto;right:var(--gut);top:calc(var(--hd) + 4px);bottom:auto}
+ .hx-rate{color:#ECEAE0}.hx-rate strong{color:#fff}.hx-rate b{color:#F0C987}
  .hx-ph::after{background:radial-gradient(420px 260px at calc(var(--gut) + 40px) 30px,rgba(20,20,15,.8),rgba(20,20,15,.42) 45%,rgba(20,20,15,0)),linear-gradient(to bottom,rgba(20,20,15,.45),rgba(20,20,15,0) 16%,rgba(20,20,15,.1) 24%,rgba(20,20,15,.66) 46%,rgba(20,20,15,.9) 100%)}
  .hx-c .lbl,.hx-t{text-shadow:0 1px 14px rgba(0,0,0,.45)}
  .hx-c{position:relative;left:auto;right:auto;top:auto;transform:none;padding:0 var(--gut)}
@@ -663,6 +680,11 @@ const P=[
 ['049','mesas','Jarra de vidro com flores delicadas','Glass vase with delicate stems'],
 ['068','atelier','Salão com mesa posta e arranjos de verdura','Hall with a laid table and greenery'],
 ];
+const HERO=[
+ ['h052','Sala de jantar de casamento com lustres e um arranjo floral suspenso sobre a lareira','Wedding dining room with chandeliers and a floral garland above the fireplace','Um jantar à lareira','Dinner by the fireplace','50% 40%','jantar-a-lareira'],
+ ['004','Noiva com coroa de flores e ramo em tons de rosa e pêssego','Bride with a floral crown and a blush and peach bouquet','Ramos de noiva','Bridal bouquets','50% 30%','ramos-de-noiva'],
+ ['035','Noivos entre ciprestes, ladeados por arranjos florais','Couple between cypress trees, framed by floral arrangements','Pampas e ciprestes','Pampas and cypress','50% 45%','pampas-e-ciprestes'],
+ ['050','Mesa comprida com flores e velas','Long table with flowers and candles','Mesas e jantares','Tables and dinners','50% 50%','jantar-a-lareira']];
 const PM=Object.fromEntries(P.map(p=>[p[0],p]));
 const alt=id=>PM[id]?(lang==='en'?PM[id][3]:PM[id][2]):'';
 const img=(id,o={})=>{const m=IMG[id];if(!m)return'';return `<img src="${m.s}" width="${m.w}" height="${m.h}" alt="${o.alt===''?'':esc(o.alt||alt(id))}" ${o.eager?'':'loading="lazy" decoding="async"'} style="${o.pos?'object-position:'+o.pos:''}">`};
@@ -711,14 +733,15 @@ R.inicio={pt:'Início',en:'Home',title:['Alma Design Floral | Florista em Torres
  desc:['Atelier de design floral em Torres Vedras. Ramos personalizados, flores para casamentos, batizados e eventos. Conheça o nosso trabalho e peça um orçamento.','Floral design atelier in Torres Vedras, Portugal. Bespoke bouquets and flowers for weddings, baptisms and events. See our work and request a quote.'],
  r:()=>`
 <section class="hx" aria-labelledby="h1">
-  <div class="hx-ph">${img('h052',{eager:1,alt:t('Sala de jantar de casamento com lustres, arranjo floral suspenso sobre a lareira e flores aos pés da mesa principal','Wedding dining room with chandeliers, a floral garland above the fireplace and flowers at the foot of the top table')})}</div>
+  <div class="hx-ph" id="hxph">${HERO.map((h,i)=>img(h[0],{eager:i<2,alt:t(h[1],h[2]),pos:h[5]}).replace('<img ',`<img data-i="${i}" ${i?'':'class="on" '}`)).join('')}</div>
+  <div class="hx-sl"><a id="hxcap" href="${href('p-'+HERO[0][6])}">${t(HERO[0][3],HERO[0][4])} ${IC.arr}</a><div class="hx-bars" role="group" aria-label="${t('Fotografias','Photographs')}">${HERO.map((h,i)=>`<button type="button" data-i="${i}" aria-label="${t('Fotografia','Photo')} ${i+1} / ${HERO.length}" aria-current="${i===0}"></button>`).join('')}</div></div>
   <div class="hx-fd"><div class="cosmos" aria-hidden="true"></div></div>
   <div class="hx-c"><p class="lbl">${t('Atelier de design floral · Torres Vedras','Floral design atelier · Torres Vedras')}</p>
   <h1 id="h1" class="hx-t"><span class="a">${t('Flores','Flowers')}</span><span class="b">${t('com alma','with soul')}</span></h1></div>
-  <p class="hx-cap">${t('Decoração floral de jantar · Casamentos 2025','Reception flowers · Weddings 2025')}</p>
   <div class="hx-bt">
     <p>${t('Design floral em Torres Vedras, para os dias especiais e para os pequenos gestos de todos os dias.','Floral design in Torres Vedras, for the big days and for the small gestures of every day.')}</p>
     <div class="btns"><a class="btn dark" href="${href('pedido')}">${t('Pedir orçamento','Request a quote')} ${IC.arr}</a><a class="btn ghost" href="${href('portefolio')}">${t('Ver o nosso trabalho','See our work')} ${IC.arr}</a></div>
+    <p class="hx-rate"><b aria-hidden="true">★★★★★</b><span><strong>5,0</strong> Casamentos.pt</span><span aria-hidden="true">·</span><span><strong>4,7</strong> Google</span></p>
   </div>
 </section>
 
@@ -1247,9 +1270,22 @@ function bind(){
   bf.addEventListener('input',up);bf.addEventListener('change',up);
   document.getElementById('bcp').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(bMsg());b.lastChild.textContent=' '+t('Mensagem copiada','Message copied')}catch(_){b.lastChild.textContent=' '+t('Selecione e copie o texto acima','Select and copy the text above')}};
   document.getElementById('bto').onclick=()=>{F.type='ramo';F.status='idle';E={};F.occ=B.occ;F.data=B.date;F.orc=B.bud;F.modo=B.mode;F.pref=B.cols.map(c=>lab(COLS(),c)).join(', ');F.msg=B.msg;location.hash=href('pedido-flores')}}
+ heroSlides();
  bindForm();
  if(route==='proposta'){const a=document.getElementById('m1'),b=document.getElementById('m2');if(a&&window.EMAILS){a.srcdoc=EMAILS.customer({nome:'Ana',resumo:'Pedido: Casamento · 12/09/2027 · Torres Vedras'});b.srcdoc=EMAILS.internal(EMAILS.sample)}}
 }
+let hxT=null;
+function heroSlides(){clearInterval(hxT);const box=document.getElementById('hxph');if(!box)return;
+ const imgs=[...box.querySelectorAll('img')],bars=[...document.querySelectorAll('.hx-bars button')],cap=document.getElementById('hxcap');let i=0;
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,D=7000;document.documentElement.style.setProperty('--slide',D+'ms');
+ const show=n=>{i=(n+imgs.length)%imgs.length;imgs.forEach((im,k)=>im.classList.toggle('on',k===i));
+  bars.forEach((b,k)=>{b.classList.toggle('done',k<i);b.setAttribute('aria-current','false')});
+  const b=bars[i];requestAnimationFrame(()=>requestAnimationFrame(()=>b.setAttribute('aria-current','true')));
+  const h=HERO[i];cap.firstChild.textContent=t(h[3],h[4])+' ';cap.href=href('p-'+h[6])};
+ const run=()=>{clearInterval(hxT);if(!rm)hxT=setInterval(()=>{if(!document.hidden&&document.getElementById('hxph'))show(i+1);else if(!document.getElementById('hxph'))clearInterval(hxT)},D)};
+ bars.forEach((b,k)=>b.onclick=()=>{show(k);run()});
+ if(rm){bars[0].setAttribute('aria-current','true')}else{bars[0].setAttribute('aria-current','false');show(0)}
+ run()}
 function rerenderForm(focusSel){const w=document.getElementById('fwrap');if(!w)return;w.innerHTML=formHTML();bindForm();if(focusSel){const el=document.querySelector(focusSel);if(el)el.focus()}}
 function clearErr(n){delete E[n];const f=document.getElementById('ef');if(!f)return;f.querySelectorAll(`[name="${n}"]`).forEach(el=>el.removeAttribute('aria-invalid'));const e=document.getElementById('e-'+n);if(e)e.remove();const li=f.querySelector(`#fsum a[data-focus="q-${n}"]`);if(li)li.parentElement.remove();const sm=document.getElementById('fsum');if(sm&&!sm.querySelector('li'))sm.remove()}
 function bindForm(){
