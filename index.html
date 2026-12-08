@@ -698,6 +698,8 @@ const HERO=[
  ['004','Noiva com coroa de flores e ramo em tons de rosa e pêssego','Bride with a floral crown and a blush and peach bouquet','Ramo de noiva e coroa de flores','Bridal bouquet and floral crown','50% 30%','ramos-de-noiva'],
  ['037','Altar ao ar livre entre ciprestes, com colunas de pampas e flores secas','Outdoor altar between cypress trees, with columns of pampas and dried flowers','Altar entre ciprestes','Altar between cypress trees','50% 60%','pampas-e-ciprestes'],
  ['035','Noivos entre ciprestes, ladeados por arranjos florais','Couple between cypress trees, framed by floral arrangements','Arranjos de chão para a cerimónia','Ground arrangements for the ceremony','50% 45%','pampas-e-ciprestes']];
+/* Portfolio order: strongest and sharpest photos first (visual appeal + measured detail), categories mixed. */
+const ORD=["052", "035", "037", "004", "039", "040", "000", "009", "053", "006", "059", "043", "044", "050", "002", "036", "064", "025", "014", "042", "021", "038", "062", "058", "065", "047", "048", "018", "056", "067", "012", "026", "020", "027", "003", "011", "015", "022", "054", "041", "045", "046", "023", "057", "061", "024", "008", "028", "013", "055", "063", "017", "010", "066", "032", "051", "005", "049", "001", "007"];
 const PM=Object.fromEntries(P.map(p=>[p[0],p]));
 const alt=id=>PM[id]?(lang==='en'?PM[id][3]:PM[id][2]):'';
 const img=(id,o={})=>{const m=IMG[id];if(!m)return'';return `<img src="${m.s}" width="${m.w}" height="${m.h}" alt="${o.alt===''?'':esc(o.alt||alt(id))}" ${o.eager?'':'loading="lazy" decoding="async"'} style="${o.pos?'object-position:'+o.pos:''}">`};
@@ -1266,7 +1268,7 @@ let sx=null;const st=document.getElementById('lbs');
 st.addEventListener('pointerdown',e=>{sx=e.clientX});st.addEventListener('pointerup',e=>{if(sx!==null){const dx=e.clientX-sx;if(Math.abs(dx)>50)lbStep(dx<0?1:-1)}sx=null});
 
 function justify(el,ids){const H=window.innerWidth<600?150:(window.innerWidth<1000?210:260);
- el.innerHTML=ids.map((id,i)=>{const m=IMG[id];const r=m.w/m.h;return `<button type="button" data-i="${i}" style="flex:${r} 1 ${Math.round(r*H)}px;aspect-ratio:${m.w}/${m.h}" aria-label="${t('Ampliar','Enlarge')}: ${esc(alt(id))}">${img(id)}</button>`}).join('');
+ el.innerHTML=ids.map((id,i)=>{const m=IMG[id];const r=m.w/m.h;return `<button type="button" data-i="${i}" style="flex:${r} 1 ${Math.round(r*H)}px;aspect-ratio:${m.w}/${m.h}" aria-label="${t('Ampliar','Enlarge')}: ${esc(alt(id))}">${img(id,{eager:i<16})}</button>`}).join('');
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>lbOpen(ids,+b.dataset.i,b))}
 
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
@@ -1276,7 +1278,7 @@ function bind(){
  m.querySelectorAll('[data-lb]').forEach(b=>b.onclick=()=>lbOpen(b.dataset.lb.split(','),+b.dataset.i,b));
  m.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'}));
  const jg=document.getElementById('jg');
- if(jg){if(jg.dataset.ids)justify(jg,jg.dataset.ids.split(','));else{const go=k=>{m.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));justify(jg,P.filter(p=>p[1]!=='atelier'&&(k==='all'||p[1]===k)).map(p=>p[0]))};m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>go(b.dataset.f));go('all')}}
+ if(jg){if(jg.dataset.ids)justify(jg,jg.dataset.ids.split(','));else{const go=k=>{m.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));justify(jg,P.filter(p=>p[1]!=='atelier'&&(k==='all'||p[1]===k)).map(p=>p[0]).sort((x,y)=>ORD.indexOf(x)-ORD.indexOf(y)))};m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>go(b.dataset.f));go('all')}}
  const bf=document.getElementById('bf');
  if(bf){const up=()=>{const fd=new FormData(bf);B.occ=fd.get('occ')||'';B.cols=fd.getAll('cols');B.bud=fd.get('bud')||'';B.date=fd.get('date')||'';B.mode=fd.get('mode')||'';B.msg=fd.get('msg')||'';
   const msg=bMsg();document.getElementById('bpre').textContent=msg;document.getElementById('bwa').href=waLink(msg)};
