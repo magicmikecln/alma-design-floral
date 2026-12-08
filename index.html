@@ -207,18 +207,17 @@ body.onhero .hd .btn.cta:hover{background:var(--ink);color:#fff}
 .hx-ph{position:relative;overflow:hidden;background:#3a3b2f}
 .hx-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transition:opacity 1.1s ease}
 .hx-ph img.on{opacity:1;animation:hxz 6.2s linear both}
-.hx-sl{position:absolute;left:var(--edge);right:calc(50% + clamp(20px,2.4vw,40px));bottom:36px;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;color:#fff}
+.hx-sl{position:absolute;left:var(--edge);right:calc(50% + 24px);bottom:clamp(40px,7vh,84px);z-index:3;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:14px;color:#fff}
 .hx-sl a{color:#fff;text-decoration:none;font:500 12.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.45);display:inline-flex;gap:10px;align-items:center}
 .hx-sl a:hover{text-decoration:underline;text-underline-offset:5px}
 .hx-sl a svg{width:14px;height:14px}
-.hx-bars{display:flex;gap:6px;flex:none}
-.hx-bars button{width:34px;height:28px;padding:0;border:0;background:none;cursor:pointer;position:relative}
-.hx-bars button::before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:rgba(255,255,255,.4)}
-.hx-bars button::after{content:"";position:absolute;left:0;top:13px;height:2px;width:0;background:#fff}
+.hx-bars{display:flex;gap:8px;flex:none;margin-left:0}
+.hx-bars button{width:40px;height:24px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.hx-bars button::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:rgba(255,255,255,.35)}
+.hx-bars button::after{content:"";position:absolute;left:0;top:11px;height:2px;width:0;background:#fff;transition:none}
 .hx-bars button[aria-current=true]::after{width:100%;transition:width var(--slide,7s) linear}
-.hx-bars button.done::after{width:100%}
 .hx-bars button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.hx-rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--muted)}
+.hx-bt .hx-rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 0;font-size:14px;color:var(--muted)}
 .hx-rate b{color:#7E5410;letter-spacing:2px;font-weight:400;font-size:15px}
 .hx-rate strong{color:var(--ink);font-weight:500}
 .hx-ph::after{content:"";position:absolute;inset:0;background:radial-gradient(620px 320px at calc(var(--edge) + 40px) 30px,rgba(20,20,15,.82),rgba(20,20,15,.45) 45%,rgba(20,20,15,0)),linear-gradient(to bottom,rgba(20,20,15,.42),rgba(20,20,15,0) 24%,rgba(20,20,15,0) 62%,rgba(20,20,15,.72))}
@@ -240,7 +239,7 @@ body.onhero .hd .btn.cta:hover{background:var(--ink);color:#fff}
  .hx{display:flex;flex-direction:column;justify-content:flex-end}
  .hx-ph{position:absolute;inset:0}
  .hx-fd,.hx-cap,.hx-sl a{display:none}
- .hx-sl{left:auto;right:var(--gut);top:calc(var(--hd) + 4px);bottom:auto}
+ .hx-sl{left:var(--gut);right:auto;top:calc(var(--hd) + 4px);bottom:auto}
  .hx-rate{color:#ECEAE0}.hx-rate strong{color:#fff}.hx-rate b{color:#F0C987}
  .hx-ph::after{background:radial-gradient(420px 260px at calc(var(--gut) + 40px) 30px,rgba(20,20,15,.8),rgba(20,20,15,.42) 45%,rgba(20,20,15,0)),linear-gradient(to bottom,rgba(20,20,15,.45),rgba(20,20,15,0) 16%,rgba(20,20,15,.1) 24%,rgba(20,20,15,.66) 46%,rgba(20,20,15,.9) 100%)}
  .hx-c .lbl,.hx-t{text-shadow:0 1px 14px rgba(0,0,0,.45)}
@@ -681,10 +680,10 @@ const P=[
 ['068','atelier','Salão com mesa posta e arranjos de verdura','Hall with a laid table and greenery'],
 ];
 const HERO=[
- ['h052','Sala de jantar de casamento com lustres, um arranjo floral suspenso sobre a lareira e flores aos pés da mesa principal','Wedding dining room with chandeliers, a floral garland above the fireplace and flowers at the foot of the top table','Um jantar à lareira','Dinner by the fireplace','50% 40%','jantar-a-lareira'],
- ['004','Noiva com coroa de flores e ramo em tons de rosa e pêssego','Bride with a floral crown and a blush and peach bouquet','Ramos de noiva','Bridal bouquets','50% 30%','ramos-de-noiva'],
- ['000','Saída dos noivos entre pétalas, ladeados por arranjos de pampas','Newlyweds leaving among petals, framed by pampas arrangements','Cerimónias ao ar livre','Outdoor ceremonies','50% 35%','pampas-e-ciprestes'],
- ['035','Noivos entre ciprestes, ladeados por arranjos florais','Couple between cypress trees, framed by floral arrangements','Pampas e ciprestes','Pampas and cypress','50% 45%','pampas-e-ciprestes']];
+ ['h052','Sala de jantar de casamento com lustres, um arranjo floral suspenso sobre a lareira e flores aos pés da mesa principal','Wedding dining room with chandeliers, a floral garland above the fireplace and flowers at the foot of the top table','Decoração da receção · Casamentos 2025','Reception flowers · Weddings 2025','50% 40%','jantar-a-lareira'],
+ ['004','Noiva com coroa de flores e ramo em tons de rosa e pêssego','Bride with a floral crown and a blush and peach bouquet','Ramo de noiva e coroa de flores · Casamentos 2025','Bridal bouquet and floral crown · Weddings 2025','50% 30%','ramos-de-noiva'],
+ ['037','Altar ao ar livre entre ciprestes, com colunas de pampas e flores secas','Outdoor altar between cypress trees, with columns of pampas and dried flowers','Altar entre ciprestes · Casamentos 2025','Altar between cypress trees · Weddings 2025','50% 60%','pampas-e-ciprestes'],
+ ['035','Noivos entre ciprestes, ladeados por arranjos florais','Couple between cypress trees, framed by floral arrangements','Arranjos de chão para a cerimónia · Casamentos 2025','Ground arrangements for the ceremony · Weddings 2025','50% 45%','pampas-e-ciprestes']];
 const PM=Object.fromEntries(P.map(p=>[p[0],p]));
 const alt=id=>PM[id]?(lang==='en'?PM[id][3]:PM[id][2]):'';
 const img=(id,o={})=>{const m=IMG[id];if(!m)return'';return `<img src="${m.s}" width="${m.w}" height="${m.h}" alt="${o.alt===''?'':esc(o.alt||alt(id))}" ${o.eager?'':'loading="lazy" decoding="async"'} style="${o.pos?'object-position:'+o.pos:''}">`};
@@ -693,13 +692,13 @@ const ph=(id,cls='',o={})=>`<div class="ph ${cls}">${img(id,o)}</div>`;
 const CATS=[['ramos','Ramos de noiva','Bridal bouquets'],['cerimonia','Cerimónias','Ceremonies'],['mesas','Mesas e decoração','Tables and décor'],['acessorios','Pormenores florais','Floral details']];
 /* Collections: grouped from the presentation by visible setting. Titles describe what is shown; no venues, names or dates invented. */
 const PJ=[
- {id:'pampas-e-ciprestes',pt:'Pampas e ciprestes',en:'Pampas and cypress',cover:'035',k:'cerimonia',imgs:['035','037','038','040','044','046','047','048'],
+ {id:'pampas-e-ciprestes',pt:'Cerimónia entre ciprestes',en:'Ceremony among cypress trees',cover:'035',k:'cerimonia',imgs:['035','037','038','040','044','046','047','048'],
   dpt:'Uma cerimónia ao ar livre emoldurada por ciprestes. Arranjos de chão com pampas, flores secas e tons quentes, pensados para dialogar com o muro branco e o verde escuro das árvores.',
   den:'An outdoor ceremony framed by cypress trees. Ground arrangements of pampas, dried flowers and warm tones, designed to sit against the white wall and the dark green of the trees.'},
  {id:'jantar-a-lareira',pt:'Um jantar à lareira',en:'Dinner by the fireplace',cover:'050',k:'mesas',imgs:['050','052','067'],
   dpt:'Mesas compridas dispostas em U, centros de mesa baixos com velas e uma lareira vestida de flores, num salão claro.',
   den:'Long tables set in a U, low centrepieces with candles and a fireplace dressed in flowers, in a bright hall.'},
- {id:'mesas-em-branco',pt:'Mesas em branco',en:'Tables in white',cover:'064',k:'mesas',imgs:['056','057','065','066','063','064'],
+ {id:'mesas-em-branco',pt:'Centros de mesa',en:'Table centrepieces',cover:'064',k:'mesas',imgs:['056','057','065','066','063','064'],
   dpt:'Composições para mesas claras: ramos de oliveira, hortênsias brancas, rosas e pequenos arranjos que deixam espaço à conversa.',
   den:'Arrangements for pale tables: olive branches, white hydrangeas, roses and small pieces that leave room for conversation.'},
  {id:'ramos-de-noiva',pt:'Ramos de noiva',en:'Bridal bouquets',cover:'004',k:'ramos',imgs:['001','004','006','009','014','003','005','012','015','011','008','013','010','007'],
@@ -1236,7 +1235,7 @@ function render(){
 /* ---------------- behaviour ---------------- */
 let LBL=[],LBI=0;const lb=document.getElementById('lb');
 function lbShow(){const id=LBL[LBI];const m=IMG[id];const im=document.getElementById('lbi');im.src=m.s;im.alt=alt(id);
- document.getElementById('lbc').textContent=alt(id);document.getElementById('lbn').textContent=`${LBI+1} / ${LBL.length}`;
+ document.getElementById('lbc').textContent=alt(id)+(PM[id]?' · '+t('Casamentos 2025','Weddings 2025'):'');document.getElementById('lbn').textContent=`${LBI+1} / ${LBL.length}`;
  document.getElementById('lbp').innerHTML=IC.la;document.getElementById('lbnx').innerHTML=IC.arr;
  document.getElementById('lbp').setAttribute('aria-label',t('Fotografia anterior','Previous photo'));document.getElementById('lbnx').setAttribute('aria-label',t('Fotografia seguinte','Next photo'));document.getElementById('lbx').setAttribute('aria-label',t('Fechar','Close'));lb.setAttribute('aria-label',t('Galeria','Gallery'))}
 let lbOpener=null;
@@ -1276,7 +1275,7 @@ function heroSlides(){clearInterval(hxT);const box=document.getElementById('hxph
  const imgs=[...box.querySelectorAll('img')],bars=[...document.querySelectorAll('.hx-bars button')],cap=document.getElementById('hxcap');let i=0;if(imgs.length<2){imgs[0].classList.add('on');return}
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,D=5000;document.documentElement.style.setProperty('--slide',D+'ms');
  const show=n=>{i=(n+imgs.length)%imgs.length;imgs.forEach((im,k)=>im.classList.toggle('on',k===i));
-  bars.forEach((b,k)=>{b.classList.toggle('done',k<i);b.setAttribute('aria-current','false')});
+  bars.forEach(b=>b.setAttribute('aria-current','false'));void box.offsetWidth;
   const b=bars[i];requestAnimationFrame(()=>requestAnimationFrame(()=>b.setAttribute('aria-current','true')));
   const h=HERO[i];cap.firstChild.textContent=t(h[3],h[4])+' ';cap.href=href('p-'+h[6])};
  const run=()=>{clearInterval(hxT);if(!rm)hxT=setInterval(()=>{if(!document.hidden&&document.getElementById('hxph'))show(i+1);else if(!document.getElementById('hxph'))clearInterval(hxT)},D)};
