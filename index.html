@@ -804,7 +804,7 @@ R.inicio={pt:'Início',en:'Home',title:['Alma Design Floral | Florista em Torres
       <h3>${t('Casamentos e eventos','Weddings and events')}</h3>
       <p>${t('Flores que acompanham cada momento do vosso dia, desde o ramo de noiva à decoração da cerimónia e da festa.','Flowers for every moment of your day, from the bridal bouquet to the ceremony and the celebration.')}</p>
       <a class="tl" href="${href('casamentos')}">${t('Descobrir casamentos e eventos','Explore weddings and events')} ${IC.arr}</a></div>
-    <div class="b rv"><a class="ph" href="${href('flores')}" aria-hidden="true" tabindex="-1">${img('n10',{alt:'',pos:'50% 40%'})}</a>
+    <div class="b rv"><a class="ph" href="${href('flores')}" aria-hidden="true" tabindex="-1">${img('012',{alt:'',pos:'50% 60%'})}</a>
       <h3>${t('Flores e ramos','Flowers and bouquets')}</h3>
       <p>${t('Um ramo para celebrar, agradecer ou simplesmente fazer alguém sorrir. Ajudamos a escolher as flores certas para a ocasião.','A bouquet to celebrate, to say thank you or simply to make someone smile. We help you choose the right flowers for the moment.')}</p>
       <a class="tl" href="${href('flores')}">${t('Descobrir flores e ramos','Explore flowers and bouquets')} ${IC.arr}</a></div>
@@ -816,7 +816,7 @@ R.inicio={pt:'Início',en:'Home',title:['Alma Design Floral | Florista em Torres
   <div class="sh"><div><span class="lbl">Nº 03 · ${t('Portefólio','Portfolio')}</span><h2 id="swh">${t('Momentos em flor.','Moments in bloom.')}</h2></div>
     <div class="r"><p>${t('Descubra alguns dos casamentos e arranjos que tivemos o prazer de criar.','A few of the weddings and arrangements we have had the pleasure of creating.')}</p><a class="tl" href="${href('portefolio')}">${t('Ver portefólio','View portfolio')} ${IC.arr}</a></div></div>
   <div class="sw">
-    ${[['w1','n06','arcos-e-corredores'],['w2','n08','cerimonia-azulejos'],['w3','021','pormenores'],['w4','n03','mesas-em-branco'],['w5','n05','flores-da-estacao']].map(([c,id,pid])=>{const p=PJ.find(x=>x.id===pid);return `<a class="${c} rv" href="${href('p-'+pid)}"><figure>${ph(id)}<figcaption><span>${esc(t(p.pt,p.en))}</span><span>${p.imgs.length} ${t('fotografias','photos')}</span></figcaption></figure></a>`}).join('')}
+    ${[['w1','052','jantar-a-lareira'],['w2','035','pampas-e-ciprestes'],['w3','021','pormenores'],['w4','004','ramos-de-noiva'],['w5','n04','flores-da-estacao']].map(([c,id,pid])=>{const p=PJ.find(x=>x.id===pid);return `<a class="${c} rv" href="${href('p-'+pid)}"><figure>${ph(id)}<figcaption><span>${esc(t(p.pt,p.en))}</span><span>${p.imgs.length} ${t('fotografias','photos')}</span></figcaption></figure></a>`}).join('')}
   </div>
 </div></section>
 
