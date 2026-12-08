@@ -50,6 +50,9 @@ h2{font-size:clamp(31px,3.3vw,46px)}
 h3{font-size:clamp(25px,2.2vw,30px);line-height:1.15}
 p{margin:0 0 1em}
 .lead{font-size:clamp(17px,1.35vw,19px);color:var(--muted);max-width:36em}
+p,li,dd,blockquote{text-wrap:pretty}h1,h2,h3{text-wrap:balance}
+::selection{background:#DCC9A8;color:var(--ink)}
+html{accent-color:var(--deep);caret-color:var(--rose);scrollbar-color:#B9B09C var(--paper)}
 .lbl{font:500 12.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--rose);margin:0 0 18px;display:block}
 .wrap{max-width:calc(var(--w) + 2*var(--gut));margin:0 auto;padding-inline:var(--gut)}
 .band{padding-block:clamp(64px,9vw,128px)}
@@ -452,19 +455,20 @@ body.onhero .hd .btn.cta:hover{background:var(--ink);color:#fff}
 .ck{display:flex;gap:12px;align-items:flex-start;font-size:15px;cursor:pointer;padding:6px 0}
 .ck.demo{display:flex}
 .ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--moss);flex:none}
-.sum{background:#F6E9E4;border-left:3px solid #A0402F;padding:16px 20px;margin-bottom:26px;font-size:15px}
+.sum{background:#F6E9E4;border:1px solid #C98D80;padding:16px 20px;margin-bottom:26px;font-size:15px}
 .sum ul{margin:6px 0 0;padding-left:18px}
 .sum a{color:#8E3A2A}
 .state{background:var(--ivory);border:1px solid var(--line);padding:clamp(28px,4vw,48px)}
 .state h2{font-size:clamp(30px,3vw,40px);margin-bottom:16px}
-.state.bad{border-left:3px solid #A0402F}
-.demo{display:block;background:repeating-linear-gradient(-45deg,#EFE9DC,#EFE9DC 8px,#F4EFE5 8px,#F4EFE5 16px);border:1px dashed #BDB39F;padding:14px 18px;font-size:14px;color:#4F4C42;margin-top:20px}
+.state.bad{border-color:#C98D80;background:#FBF3F0}
+.demo{display:block;background:#F4EFE5;border:1px dashed #BDB39F;padding:14px 18px;font-size:14px;color:#4F4C42;margin-top:20px}
 .demo strong{font-weight:500}
 .wa{border-top:1px solid var(--line);margin-top:34px;padding-top:28px}
-.wa h3{font-size:26px;margin-bottom:10px}
+.wa .wah{font-size:26px;margin-bottom:10px;text-transform:none;font-weight:500;line-height:1.06;letter-spacing:-.005em}
 .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp 0.8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .ctg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+@media (min-width:901px){.ctg>:first-child{position:sticky;top:calc(var(--hd) + 28px)}}
 @media (max-width:900px){.ctg{grid-template-columns:1fr}}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:28px 0 8px}
 .acts .btn{justify-content:flex-start}
@@ -495,7 +499,7 @@ body.onhero .hd .btn.cta:hover{background:var(--ink);color:#fff}
 .jg button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .jg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 .jg button:hover img{transform:scale(1.03)}
-.cred{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+.cred{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-top:26px;padding-bottom:26px}
 .cred p{margin:0}
 @media (max-width:700px){.cred{grid-template-columns:1fr}}
 /* project */
@@ -776,7 +780,7 @@ R.inicio={pt:'Início',en:'Home',title:['Alma Design Floral | Florista em Torres
   <div class="hx-ph" id="hxph">${HERO.map((h,i)=>img(h[0],{eager:i<2,alt:t(h[1],h[2])}).replace('<img ',`<img data-i="${i}" ${i?'':'class="on" '}style="--pd:${h[5]};--pm:${h[7]}" `)).join('')}</div>
   <div class="hx-sl"><a id="hxcap" href="${href('p-'+HERO[0][6])}">${t(HERO[0][3],HERO[0][4])} ${IC.arr}</a>${HERO.length>1?'':'<!--'}<div class="hx-bars" role="group" aria-label="${t('Fotografias','Photographs')}">${HERO.map((h,i)=>`<button type="button" data-i="${i}" aria-label="${t('Fotografia','Photo')} ${i+1} / ${HERO.length}" aria-current="${i===0}"></button>`).join('')}</div>${HERO.length>1?'':'-->'}</div>
   <div class="hx-fd"><div class="cosmos" aria-hidden="true"></div></div>
-  <div class="hx-c"><p class="lbl">${t('Atelier de design floral · Torres Vedras','Floral design atelier · Torres Vedras')}</p>
+  <div class="hx-c">
   <h1 id="h1" class="hx-t"><span class="a">${t('Flores','Flowers')}</span><span class="b">${t('com alma','with soul')}</span></h1>
   <div class="hx-bt">
     <p>${t('Design floral em Torres Vedras, para os dias especiais e para os pequenos gestos de todos os dias.','Floral design in Torres Vedras, for the big days and for the small gestures of every day.')}</p>
@@ -787,7 +791,7 @@ R.inicio={pt:'Início',en:'Home',title:['Alma Design Floral | Florista em Torres
 
 <section class="band"><div class="wrap intro">
   <div class="t rv">
-    <span class="lbl">Nº 01 · ${t('O atelier','The atelier')}</span>
+    
     <h2>${t('Cada ocasião merece as suas flores.','Every occasion deserves its own flowers.')}</h2>
     <p class="lead">${t('A Alma Design Floral é um atelier de design floral em Torres Vedras, pelas mãos de Mara. Criamos ramos e composições pensados para cada pessoa, cada espaço e cada ocasião.','Alma Design Floral is a floral design atelier in Torres Vedras, in Mara’s hands. We make bouquets and arrangements for each person, each space and each occasion.')}</p>
     <p>${t('Da escolha das flores à combinação das cores, damos atenção aos detalhes que tornam cada arranjo único.','From choosing the flowers to combining the colours, we look after the details that make each piece its own.')}</p>
@@ -798,7 +802,7 @@ R.inicio={pt:'Início',en:'Home',title:['Alma Design Floral | Florista em Torres
 </div></section>
 
 <section class="band ivory" aria-labelledby="jh"><div class="wrap">
-  <div class="sh"><div><span class="lbl">Nº 02 · ${t('O que fazemos','What we do')}</span><h2 id="jh">${t('Para o grande dia e para todos os dias.','For the big day and for every day.')}</h2></div><div class="r"><p>${t('Dois caminhos, o mesmo cuidado: flores escolhidas para a pessoa, o espaço e o momento.','Two paths, the same care: flowers chosen for the person, the place and the moment.')}</p></div></div>
+  <div class="sh"><div><h2 id="jh">${t('Para o grande dia e para todos os dias.','For the big day and for every day.')}</h2></div><div class="r"><p>${t('Dois caminhos, o mesmo cuidado: flores escolhidas para a pessoa, o espaço e o momento.','Two paths, the same care: flowers chosen for the person, the place and the moment.')}</p></div></div>
   <div class="jr">
     <div class="a rv"><a class="ph" href="${href('casamentos')}" aria-hidden="true" tabindex="-1">${img('n07',{alt:'',pos:'50% 45%'})}</a>
       <h3>${t('Casamentos e eventos','Weddings and events')}</h3>
@@ -813,7 +817,7 @@ R.inicio={pt:'Início',en:'Home',title:['Alma Design Floral | Florista em Torres
 </div></section>
 
 <section class="band" aria-labelledby="swh"><div class="wrap">
-  <div class="sh"><div><span class="lbl">Nº 03 · ${t('Portefólio','Portfolio')}</span><h2 id="swh">${t('Momentos em flor.','Moments in bloom.')}</h2></div>
+  <div class="sh"><div><h2 id="swh">${t('Momentos em flor.','Moments in bloom.')}</h2></div>
     <div class="r"><p>${t('Descubra alguns dos casamentos e arranjos que tivemos o prazer de criar.','A few of the weddings and arrangements we have had the pleasure of creating.')}</p><a class="tl" href="${href('portefolio')}">${t('Ver portefólio','View portfolio')} ${IC.arr}</a></div></div>
   <div class="sw">
     ${[['w1','052','jantar-a-lareira'],['w2','035','pampas-e-ciprestes'],['w3','021','pormenores'],['w4','004','ramos-de-noiva'],['w5','n04','flores-da-estacao']].map(([c,id,pid])=>{const p=PJ.find(x=>x.id===pid);return `<a class="${c} rv" href="${href('p-'+pid)}"><figure>${ph(id)}<figcaption><span>${esc(t(p.pt,p.en))}</span><span>${p.imgs.length} ${t('fotografias','photos')}</span></figcaption></figure></a>`}).join('')}
@@ -822,7 +826,7 @@ R.inicio={pt:'Início',en:'Home',title:['Alma Design Floral | Florista em Torres
 
 <section class="band deep" aria-labelledby="rph"><div class="wrap rep">
   <div>
-    <span class="lbl">Nº 04 · ${t('Palavras de quem nos escolheu','From people who chose us')}</span>
+    
     <h2 id="rph">${t('Quem nos procura destaca a atenção aos detalhes, o cuidado na escolha das flores e a forma como cada pedido é acompanhado.','People mention the attention to detail, the care in choosing flowers and the way each request is looked after.')}</h2>
     <div class="score"><div><b>5,0</b><span>Casamentos.pt · 3 ${t('avaliações','reviews')}</span></div><div><b>4,7</b><span>Google · 15 ${t('avaliações','reviews')}</span></div></div>
     <p class="small">${t('Classificações públicas consultadas em 2026.','Public ratings as checked in 2026.')}</p>
@@ -835,7 +839,7 @@ R.inicio={pt:'Início',en:'Home',title:['Alma Design Floral | Florista em Torres
   ${ph('m01','rv',{pos:'57% 45%'})}
   ${ph('053','ph2 rv')}
   <div class="t rv">
-    <span class="lbl">Nº 05 · ${t('A Mara','Meet Mara')}</span>
+    
     <h2 id="ath">${t('Um atelier no coração de Torres Vedras.','An atelier in the heart of Torres Vedras.')}</h2>
     <p>${t('Por detrás do nome está a Mara, uma florista com história no mundo dos casamentos e eventos, apaixonada por flores e pela forma como podem mudar um dia.','Behind the name is Mara, a florist with a background in weddings and events, in love with flowers and with the way they can change a day.')}</p>
     <p class="qt">“Almas floridas brilham mais.”</p><p class="by">Mara Rúbia Corrêa</p>
@@ -891,7 +895,7 @@ R.casamentos={pt:'Casamentos e eventos',en:'Weddings and events',title:['Flores 
   <div class="g">${imgs.map((id,i)=>`<button class="p${i+1}" data-lb="${imgs.join(',')}" data-i="${i}" aria-label="${t('Ampliar','Enlarge')}: ${esc(alt(id))}">${ph(id)}</button>`).join('')}</div></div>`;
  return `
 <section class="wrap phd" aria-labelledby="h1">
-  <span class="lbl">${t('Casamentos e eventos','Weddings and events')}</span>
+  
   <h1 id="h1">${t('As flores do vosso dia, à vossa medida.','The flowers for your day, made to measure.')}</h1>
   <p class="lead">${t('Contem-nos como imaginam o vosso casamento. A partir das vossas referências, do espaço e das cores de que mais gostam, desenvolvemos uma proposta floral que acompanha o estilo da celebração.','Tell us how you picture your wedding. From your references, the venue and the colours you love, we develop a floral proposal that follows the style of the celebration.')}</p>
   <div class="btns"><a class="btn" href="${href('pedido-casamento')}">${t('Pedir orçamento','Request a quote')}</a><a class="btn ghost" href="${waLink(t('Olá, Mara! Gostaria de pedir informações sobre as flores para o meu casamento.','Hello, Mara! I would like some information about flowers for our wedding.'))}" rel="noopener">${IC.wa} WhatsApp</a></div>
@@ -922,7 +926,7 @@ ${ph('052','wide',{eager:1,pos:'50% 60%'})}
 
 <section class="band ivory" aria-labelledby="evh"><div class="wrap sp">
   ${ph('n05','rv land')}
-  <div><span class="lbl">${t('Batizados e outras celebrações','Baptisms and other celebrations')}</span>
+  <div>
   <h2 id="evh">${t('Há mais momentos para celebrar.','There are more moments to celebrate.')}</h2>
   <p class="lead">${t('Composições florais adaptadas ao ambiente e à ocasião. Partilhem connosco as vossas ideias e criamos uma proposta à medida.','Floral arrangements suited to the setting and the occasion. Share your ideas and we will prepare a proposal for you.')}</p>
   <p>${t('Batizados, aniversários, jantares e celebrações em família ou entre amigos.','Baptisms, birthdays, dinners and celebrations with family or friends.')}</p>
@@ -930,7 +934,7 @@ ${ph('052','wide',{eager:1,pos:'50% 60%'})}
 </div></section>
 
 <section class="band deep" aria-labelledby="wrh"><div class="wrap rep">
-  <div><span class="lbl">${t('Avaliações de casamentos','Wedding reviews')}</span>
+  <div>
   <h2 id="wrh">${t('O que dizem os casais.','What couples say.')}</h2>
   <div class="score"><div><b>5,0</b><span>Casamentos.pt · 3 ${t('avaliações','reviews')}</span></div></div>
   <p class="small">${t('Classificação pública consultada em 2026.','Public rating as checked in 2026.')}</p>
@@ -968,7 +972,7 @@ R.flores={pt:'Flores e ramos',en:'Flowers and bouquets',title:['Flores e Ramos e
  desc:['Descubra ramos personalizados, arranjos florais e flores para oferecer. Fale com a Alma Design Floral ou visite o nosso atelier em Torres Vedras.','Bespoke bouquets, floral arrangements and flowers to give. Talk to Alma Design Floral or visit our atelier in Torres Vedras.'],
  r:()=>`
 <section class="wrap fh" aria-labelledby="h1">
-  <div class="t"><span class="lbl">${t('Flores e ramos','Flowers and bouquets')}</span>
+  <div class="t">
   <h1 id="h1">${t('Um gesto que fica.','A gesture that stays.')}</h1>
   <p class="lead">${t('Há sempre uma razão para oferecer flores. Visite o atelier ou fale connosco para escolher um ramo ou uma composição para alguém especial, para a sua casa ou simplesmente para alegrar o dia.','There is always a reason to give flowers. Visit the atelier or get in touch to choose a bouquet or an arrangement for someone special, for your home or simply to brighten the day.')}</p>
   <div class="btns"><button class="btn" data-go="bdh">${t('Encomendar flores','Order flowers')}</button><a class="btn ghost" href="${MAPS}" rel="noopener">${t('Visitar o atelier','Visit the atelier')}</a></div></div>
@@ -988,7 +992,7 @@ R.flores={pt:'Flores e ramos',en:'Flowers and bouquets',title:['Flores e Ramos e
 </div></section>
 
 <section class="band ivory" aria-labelledby="bdh" id="bdh"><div class="wrap">
-  <div class="sh"><div><span class="lbl">${t('Encomendar','Order')}</span><h2>${t('Monte o seu pedido.','Put your order together.')}</h2></div><div class="r"><p>${t('Escolha o que já sabe. Preparamos a mensagem para o WhatsApp e confirmamos consigo flores, preço e disponibilidade antes de avançar.','Pick what you already know. We prepare a WhatsApp message and confirm flowers, price and availability with you before anything goes ahead.')}</p></div></div>
+  <div class="sh"><div><h2>${t('Monte o seu pedido.','Put your order together.')}</h2></div><div class="r"><p>${t('Escolha o que já sabe. Preparamos a mensagem para o WhatsApp e confirmamos consigo flores, preço e disponibilidade antes de avançar.','Pick what you already know. We prepare a WhatsApp message and confirm flowers, price and availability with you before anything goes ahead.')}</p></div></div>
   <div class="bd">
     <form id="bf" class="fm" novalidate>
       <fieldset class="fs"><legend>${t('A ocasião','The occasion')}</legend><div class="chips">${OCC().map(([k,l])=>`<label class="chip"><input type="radio" name="occ" value="${k}" ${B.occ===k?'checked':''}><span>${l}</span></label>`).join('')}</div></fieldset>
@@ -1021,7 +1025,7 @@ R.portefolio={pt:'Portefólio',en:'Portfolio',title:['Portefólio de Design Flor
  desc:['Conheça os trabalhos de design floral da Alma Design Floral, desde ramos de noiva a decoração de casamentos e eventos.','See Alma Design Floral’s work, from bridal bouquets to wedding and event flowers.'],
  r:()=>`
 <section class="wrap phd" aria-labelledby="h1" style="padding-bottom:40px">
-  <span class="lbl">${t('Portefólio','Portfolio')}</span>
+  
   <h1 id="h1">${t('Momentos em flor.','Moments in bloom.')}</h1>
   <p class="lead">${t('Descubra alguns dos casamentos e arranjos que tivemos o prazer de criar.','A few of the weddings and arrangements we have had the pleasure of creating.')}</p>
 </section>
@@ -1062,7 +1066,7 @@ R.atelier={pt:'O atelier',en:'The atelier',title:['O Atelier | Alma Design Flora
  desc:['Conheça a Mara e o atelier de design floral no centro histórico de Torres Vedras.','Meet Mara and the floral design atelier in the historic centre of Torres Vedras.'],
  r:()=>`
 <section class="wrap phd" aria-labelledby="h1">
-  <span class="lbl">${t('O atelier','The atelier')}</span>
+  
   <h1 id="h1">${t('Flores escolhidas com cuidado.','Flowers chosen with care.')}</h1>
 </section>
 <section class="wrap" style="padding-bottom:clamp(64px,9vw,128px)"><div class="ab">
@@ -1075,7 +1079,7 @@ R.atelier={pt:'O atelier',en:'The atelier',title:['O Atelier | Alma Design Flora
   ${ph('m01','rv',{pos:'57% 45%'})}
 </div></section>
 <section class="band ivory" aria-labelledby="loh"><div class="wrap sp">
-  <div><span class="lbl">${t('No centro histórico','In the historic centre')}</span>
+  <div>
   <h2 id="loh">${t('Um atelier independente, de porta aberta.','An independent atelier with an open door.')}</h2>
   <p class="lead">${t('Na Rua Serpa Pinto, no coração de Torres Vedras. Pode entrar para escolher flores, pedir conselho ou falar sobre um casamento com calma.','On Rua Serpa Pinto, in the heart of Torres Vedras. Come in to choose flowers, ask for advice or talk about a wedding at your own pace.')}</p>
   <p>${t('Gostamos de fazer parte da vida da cidade, como no São Martinho, Compras e Vinho, nas ruas do centro histórico em novembro de 2024.','We like being part of town life, as at São Martinho, Compras e Vinho in the historic centre streets in November 2024.')}</p></div>
@@ -1133,7 +1137,7 @@ function formHTML(){
   <p class="hint">${t('Usamos os seus dados apenas para responder a este pedido.','We only use your details to reply to this request.')} <a href="${href('privacidade')}">${t('Informação de privacidade','Privacy information')}</a></p></fieldset>
   <div class="btns"><button class="btn" type="submit" ${sending?'disabled aria-disabled="true"':''}>${sending?`<span class="spin" aria-hidden="true"></span> ${t('A enviar o seu pedido...','Sending your request...')}`:t('Enviar pedido','Send request')}</button></div>
   <label class="ck demo" style="margin-top:18px"><input type="checkbox" name="simErr" ${F.simErr?'checked':''}><span><strong>${t('Pré-visualização:','Preview:')}</strong> ${t('o formulário não envia dados. Marque para simular um erro de envio.','this form does not send any data. Tick to simulate a sending error.')}</span></label>`;
-  if(ty==='casamento'||ty==='ramo')h+=`<div class="wa"><h3>${t('Prefere falar connosco por WhatsApp?','Prefer to talk on WhatsApp?')}</h3><p class="hint" style="margin-bottom:16px">${t('Preparamos a mensagem com o que já preencheu.','We prepare the message with what you have filled in.')}</p><a class="btn ghost" id="fwa" href="${waLink(fMsg())}" rel="noopener">${IC.wa} ${t('Continuar no WhatsApp','Continue on WhatsApp')}</a></div>`;
+  if(ty==='casamento'||ty==='ramo')h+=`<div class="wa"><h2 class="wah">${t('Prefere falar connosco por WhatsApp?','Prefer to talk on WhatsApp?')}</h2><p class="hint" style="margin-bottom:16px">${t('Preparamos a mensagem com o que já preencheu.','We prepare the message with what you have filled in.')}</p><a class="btn ghost" id="fwa" href="${waLink(fMsg())}" rel="noopener">${IC.wa} ${t('Continuar no WhatsApp','Continue on WhatsApp')}</a></div>`;
  return h+'</form>'}
 function fMsg(){const L=[t('Olá, Mara!','Hello, Mara!'),''];
  if(F.type==='casamento'){L.push(t('Gostaria de pedir informações sobre as flores para o meu casamento.','I would like some information about flowers for our wedding.'),'');
@@ -1160,7 +1164,7 @@ function readForm(f){if(!f)return;const fd=new FormData(f);
  if(f.elements.mk)F.mk=f.elements.mk.checked;if(f.elements.simErr)F.simErr=f.elements.simErr.checked}
 
 const formPage=(head,lead,preset)=>()=>{if(preset&&routeChanged&&F.status==='idle')F.type=preset;return `
-<section class="wrap phd" aria-labelledby="h1" style="padding-bottom:24px"><span class="lbl">${t('Pedido de orçamento','Request a quote')}</span><h1 id="h1">${head}</h1><p class="lead">${lead}</p></section>
+<section class="wrap phd" aria-labelledby="h1" style="padding-bottom:24px"><h1 id="h1">${head}</h1><p class="lead">${lead}</p></section>
 <section class="wrap" style="padding-bottom:clamp(64px,9vw,128px)"><div class="ctg">
   <div id="fwrap">${formHTML()}</div>
   <aside style="order:-1">
@@ -1183,7 +1187,7 @@ R.contactos={pt:'Contactos',en:'Contact',title:['Contactos e Atelier | Alma Desi
  r:()=>`
 <section class="wrap ctp" aria-labelledby="h1">
   <div class="ci">
-    <span class="lbl">${t('Contactos','Contact')}</span>
+    
     <h1 id="h1">${t('Vamos dar vida às suas ideias.','Let’s bring your ideas to life.')}</h1>
     <p class="lead">${t('Escreva-nos aqui, fale connosco por WhatsApp ou passe pelo atelier no centro de Torres Vedras.','Write to us here, message us on WhatsApp or drop by the atelier in the centre of Torres Vedras.')}</p>
     <ul class="cl2">
@@ -1203,7 +1207,7 @@ ${visit(t('Venha visitar-nos.','Come and visit us.'))}`};
 
 R.privacidade={pt:'Privacidade',en:'Privacy',title:['Privacidade e informação legal | Alma Design Floral','Privacy and legal information | Alma Design Floral'],desc:['Informação sobre o tratamento de dados pessoais e informação legal.','Information on personal data and legal information.'],
  r:()=>{const tb=`<span class="tbc">${t('a confirmar','to confirm')}</span>`;return `
-<section class="wrap phd" aria-labelledby="h1"><span class="lbl">${t('Privacidade e informação legal','Privacy and legal information')}</span><h1 id="h1">${t('Os seus dados, tratados com cuidado.','Your data, handled with care.')}</h1>
+<section class="wrap phd" aria-labelledby="h1"><h1 id="h1">${t('Os seus dados, tratados com cuidado.','Your data, handled with care.')}</h1>
 <p class="demo" style="max-width:760px">${t('Estrutura preparada para revisão. Os campos assinalados têm de ser confirmados pelo atelier e o texto final revisto antes da publicação.','Structure prepared for review. Marked fields must be confirmed by the atelier and the final text reviewed before publication.')}</p></section>
 <section class="wrap lg" style="padding-bottom:clamp(64px,9vw,128px)">
 <h2>${t('Política de privacidade','Privacy policy')}</h2>
@@ -1221,7 +1225,7 @@ R.privacidade={pt:'Privacidade',en:'Privacy',title:['Privacidade e informação 
 
 R.proposta={pt:'Notas da proposta',en:'Proposal notes',title:['Notas da proposta | Alma Design Floral','Proposal notes | Alma Design Floral'],desc:['',''],
  r:()=>`
-<section class="wrap phd" aria-labelledby="h1"><span class="lbl">${t('Para a Mara','For Mara')}</span><h1 id="h1">${t('O que esta proposta inclui.','What this proposal includes.')}</h1>
+<section class="wrap phd" aria-labelledby="h1"><h1 id="h1">${t('O que esta proposta inclui.','What this proposal includes.')}</h1>
 <p class="lead">${t('Esta é uma pré-visualização privada. Tudo o que vê no site funciona como demonstração; abaixo está o que fica pronto para produção e o que precisa da sua confirmação.','This is a private preview. Everything on the site works as a demonstration; below is what is ready for production and what needs your confirmation.')}</p></section>
 <section class="band ivory"><div class="wrap">
   <div class="sh"><h2>${t('Pedidos que não se perdem.','Requests that don’t get lost.')}</h2><div class="r"><p>${t('Cada pedido do site gera dois emails: uma confirmação para o cliente e uma ficha completa para o atelier, com botão para responder. Os pedidos ficam organizados por estado.','Every website request generates two emails: a confirmation for the customer and a complete summary for the atelier, with a reply button. Requests are organised by status.')}</p></div></div>
